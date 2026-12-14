@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cs-text-base: 21px;
+  --cs-text-sm: 17px;
+  --cs-text-lg: 24px;
+  --cs-heading: 34px;
+  --cs-subheading: 26px;
+}
+
+html[data-text-size='sm'] {
+  --cs-text-base: 18px;
+  --cs-text-sm: 15px;
+  --cs-text-lg: 21px;
+  --cs-heading: 30px;
+  --cs-subheading: 23px;
+}
+
+html[data-text-size='md'] {
+  --cs-text-base: 21px;
+  --cs-text-sm: 17px;
+  --cs-text-lg: 24px;
+  --cs-heading: 34px;
+  --cs-subheading: 26px;
+}
+
+html[data-text-size='lg'] {
+  --cs-text-base: 24px;
+  --cs-text-sm: 19px;
+  --cs-text-lg: 28px;
+  --cs-heading: 38px;
+  --cs-subheading: 30px;
+}
+
+html[data-text-size='xl'] {
+  --cs-text-base: 27px;
+  --cs-text-sm: 22px;
+  --cs-text-lg: 31px;
+  --cs-heading: 42px;
+  --cs-subheading: 33px;
+}
+
+@layer base {
+  body {
+    font-family:
+      'Noto Sans',
+      'Noto Sans Tamil',
+      'Noto Sans Devanagari',
+      'Noto Sans Telugu',
+      'Noto Sans Malayalam',
+      'Noto Sans Kannada',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    font-size: var(--cs-text-base);
+    line-height: 1.55;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  *:focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 3px;
+  }
+}
+
+.cs-body {
+  font-size: var(--cs-text-base);
+  line-height: 1.55;
+}
+
+.cs-sm {
+  font-size: var(--cs-text-sm);
+  line-height: 1.45;
+}
+
+.cs-lg {
+  font-size: var(--cs-text-lg);
+  line-height: 1.4;
+}
+
+.cs-heading {
+  font-size: var(--cs-heading);
+  line-height: 1.25;
+}
+
+.cs-subheading {
+  font-size: var(--cs-subheading);
+  line-height: 1.3;
+}
