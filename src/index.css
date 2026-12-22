@@ -43,7 +43,13 @@ html[data-text-size='xl'] {
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
   body {
+    overflow-x: hidden;
     font-family:
       'Noto Sans',
       'Noto Sans Tamil',
@@ -56,13 +62,54 @@ html[data-text-size='xl'] {
       sans-serif;
     font-size: var(--cs-text-base);
     line-height: 1.55;
-    background-color: #f8fafc;
+    background: linear-gradient(135deg, #f3e8ff 0%, #f0fdfa 38%, #e0f2fe 72%, #fff1f2 100%);
+    background-attachment: fixed;
     color: #0f172a;
   }
 
   *:focus-visible {
-    outline: 3px solid #0f766e;
+    outline: 3px solid #7c3aed;
     outline-offset: 3px;
+  }
+}
+
+/* High-Contrast Accessibility Mode */
+html[data-high-contrast='true'] body {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+html[data-high-contrast='true'] .cs-hc-surface {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #000000 !important;
+  border-width: 3px !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+html[data-high-contrast='true'] .cs-hc-muted {
+  color: #111827 !important;
+}
+
+html[data-high-contrast='true'] .cs-hc-pill {
+  background: #000000 !important;
+  color: #fef08a !important;
+  border-color: #000000 !important;
+}
+
+html[data-high-contrast='true'] .cs-hc-bg-hide {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sos-pulse,
+  .animate-mesh-float,
+  .animate-wave-bar {
+    animation: none !important;
   }
 }
 

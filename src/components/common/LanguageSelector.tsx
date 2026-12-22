@@ -26,7 +26,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ compact = fa
           aria-label={t('common.language')}
           value={language}
           onChange={(e) => setLanguage(e.target.value as LanguageCode)}
-          className={`min-h-[54px] cursor-pointer appearance-none rounded-2xl border-2 border-[#0F766E]/40 bg-white pl-12 pr-9 font-bold text-[#0F172A] shadow-sm transition hover:border-[#0F766E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0F766E]/30 ${
+          className={`min-h-[54px] max-w-full cursor-pointer rounded-2xl border-2 border-[#0F766E]/40 bg-white pl-12 pr-4 font-bold text-[#0F172A] shadow-sm transition hover:border-[#0F766E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0F766E]/30 ${
             compact ? 'cs-body' : 'cs-lg'
           }`}
         >
@@ -36,12 +36,6 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ compact = fa
             </option>
           ))}
         </select>
-        <span
-          className="pointer-events-none absolute right-3 text-slate-600 font-bold"
-          aria-hidden="true"
-        >
-          ▾
-        </span>
       </div>
     </div>
   );

@@ -1,5 +1,7 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { VoiceControlBar } from '@/components/common/VoiceControlBar';
 import { AccessibilityProvider } from '@/contexts/AccessibilityContext';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { CareSyncProvider } from '@/contexts/CareSyncContext';
@@ -34,99 +36,111 @@ const RoleGuard: React.FC<{ allowedRole?: UserRole; children: React.ReactNode }>
   return <>{children}</>;
 };
 
+const AnimatedRoutes: React.FC = () => {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+
+        <Route
+          path="/elderly"
+          element={
+            <RoleGuard allowedRole="elderly">
+              <ElderlyHomePage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/elderly/medicines"
+          element={
+            <RoleGuard allowedRole="elderly">
+              <MedicinesPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/elderly/health"
+          element={
+            <RoleGuard allowedRole="elderly">
+              <HealthPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/elderly/assistant"
+          element={
+            <RoleGuard allowedRole="elderly">
+              <AiAssistantPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/elderly/location"
+          element={
+            <RoleGuard allowedRole="elderly">
+              <LocationPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/elderly/family"
+          element={
+            <RoleGuard allowedRole="elderly">
+              <FamilyPage />
+            </RoleGuard>
+          }
+        />
+
+        <Route
+          path="/caregiver"
+          element={
+            <RoleGuard allowedRole="caregiver">
+              <CaregiverDashboardPage />
+            </RoleGuard>
+          }
+        />
+
+        <Route
+          path="/notifications"
+          element={
+            <RoleGuard>
+              <NotificationsPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <RoleGuard>
+              <SettingsPage />
+            </RoleGuard>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AnimatePresence>
+  );
+};
+
 export function App() {
   return (
-    <LanguageProvider>
-      <AccessibilityProvider>
-        <AuthProvider>
-          <CareSyncProvider>
-            <BrowserRouter>
-              <Routes>
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/register" element={<RegisterPage />} />
-
-                <Route
-                  path="/elderly"
-                  element={
-                    <RoleGuard allowedRole="elderly">
-                      <ElderlyHomePage />
-                    </RoleGuard>
-                  }
-                />
-                <Route
-                  path="/elderly/medicines"
-                  element={
-                    <RoleGuard allowedRole="elderly">
-                      <MedicinesPage />
-                    </RoleGuard>
-                  }
-                />
-                <Route
-                  path="/elderly/health"
-                  element={
-                    <RoleGuard allowedRole="elderly">
-                      <HealthPage />
-                    </RoleGuard>
-                  }
-                />
-                <Route
-                  path="/elderly/assistant"
-                  element={
-                    <RoleGuard allowedRole="elderly">
-                      <AiAssistantPage />
-                    </RoleGuard>
-                  }
-                />
-                <Route
-                  path="/elderly/location"
-                  element={
-                    <RoleGuard allowedRole="elderly">
-                      <LocationPage />
-                    </RoleGuard>
-                  }
-                />
-                <Route
-                  path="/elderly/family"
-                  element={
-                    <RoleGuard allowedRole="elderly">
-                      <FamilyPage />
-                    </RoleGuard>
-                  }
-                />
-
-                <Route
-                  path="/caregiver"
-                  element={
-                    <RoleGuard allowedRole="caregiver">
-                      <CaregiverDashboardPage />
-                    </RoleGuard>
-                  }
-                />
-
-                <Route
-                  path="/notifications"
-                  element={
-                    <RoleGuard>
-                      <NotificationsPage />
-                    </RoleGuard>
-                  }
-                />
-                <Route
-                  path="/settings"
-                  element={
-                    <RoleGuard>
-                      <SettingsPage />
-                    </RoleGuard>
-                  }
-                />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </BrowserRouter>
-          </CareSyncProvider>
-        </AuthProvider>
-      </AccessibilityProvider>
-    </LanguageProvider>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <AccessibilityProvider>
+          <AuthProvider>
+            <CareSyncProvider>
+              <BrowserRouter>
+                <AnimatedRoutes />
+                <VoiceControlBar />
+              </BrowserRouter>
+            </CareSyncProvider>
+          </AuthProvider>
+        </AccessibilityProvider>
+      </LanguageProvider>
+    </MotionConfig>
   );
 }
 

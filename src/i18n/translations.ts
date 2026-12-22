@@ -1,4 +1,5 @@
 import { LanguageCode } from '@/types/caresync';
+import { EXTRA_TRANSLATIONS, ExtraTranslationKey } from './extraTranslations';
 
 export const LANGUAGE_OPTIONS: { code: LanguageCode; nativeName: string; englishName: string; speechLang: string }[] = [
   { code: 'en', nativeName: 'English', englishName: 'English', speechLang: 'en-IN' },
@@ -252,8 +253,8 @@ const en = {
   'settings.savedToast': 'Settings saved!',
 };
 
-export type TranslationKey = keyof typeof en;
-type TranslationDict = Record<TranslationKey, string>;
+export type TranslationKey = keyof typeof en | ExtraTranslationKey;
+type TranslationDict = Record<keyof typeof en, string>;
 
 const ta: TranslationDict = {
   'app.name': 'CareSync',
@@ -1484,8 +1485,14 @@ export function translate(
   key: TranslationKey,
   params?: Record<string, string>
 ): string {
-  const dict = TRANSLATIONS[lang] ?? TRANSLATIONS.en;
-  let text = dict[key] ?? TRANSLATIONS.en[key] ?? key;
+  const baseDict = TRANSLATIONS[lang] ?? TRANSLATIONS.en;
+  const extraDict = EXTRA_TRANSLATIONS[lang] ?? EXTRA_TRANSLATIONS.en;
+  let text =
+    (baseDict as Record<string, string>)[key] ??
+    (extraDict as Record<string, string>)[key] ??
+    (TRANSLATIONS.en as Record<string, string>)[key] ??
+    (EXTRA_TRANSLATIONS.en as Record<string, string>)[key] ??
+    key;
   if (params) {
     for (const [paramKey, paramValue] of Object.entries(params)) {
       text = text.replace(new RegExp(`\\{\\{${paramKey}\\}\\}`, 'g'), paramValue);

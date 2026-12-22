@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0F766E]/40 disabled:pointer-events-none disabled:opacity-50 min-h-[60px] px-6 py-3 cs-lg cursor-pointer',
+  'inline-flex items-center justify-center gap-2.5 whitespace-normal text-center leading-snug max-w-full rounded-2xl font-bold transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0F766E]/40 disabled:pointer-events-none disabled:opacity-50 min-h-[60px] px-6 py-3 cs-lg cursor-pointer',
   {
     variants: {
       variant: {

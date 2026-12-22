@@ -10,7 +10,9 @@ export const STORAGE_KEYS = {
   STATE: 'caresync_demo_state_v1',
   LANGUAGE: 'caresync_language_v1',
   TEXT_SIZE: 'caresync_text_size_v1',
+  HIGH_CONTRAST: 'caresync_high_contrast_v1',
   TTS_ENABLED: 'caresync_tts_enabled_v1',
+  SPEECH_RATE: 'caresync_speech_rate_v1',
   CURRENT_USER: 'caresync_current_user_v1',
   REGISTERED_USERS: 'caresync_registered_users_v1',
 } as const;
@@ -57,12 +59,29 @@ export function saveTextSize(size: TextSizeOption): void {
   safeWriteJson(STORAGE_KEYS.TEXT_SIZE, size);
 }
 
+export function loadHighContrast(): boolean {
+  return safeReadJson<boolean>(STORAGE_KEYS.HIGH_CONTRAST, false);
+}
+
+export function saveHighContrast(enabled: boolean): void {
+  safeWriteJson(STORAGE_KEYS.HIGH_CONTRAST, enabled);
+}
+
 export function loadTtsEnabled(): boolean {
   return safeReadJson<boolean>(STORAGE_KEYS.TTS_ENABLED, true);
 }
 
 export function saveTtsEnabled(enabled: boolean): void {
   safeWriteJson(STORAGE_KEYS.TTS_ENABLED, enabled);
+}
+
+export function loadSpeechRate(): number {
+  const val = safeReadJson<number>(STORAGE_KEYS.SPEECH_RATE, 0.95);
+  return typeof val === 'number' && val >= 0.6 && val <= 1.5 ? val : 0.95;
+}
+
+export function saveSpeechRate(rate: number): void {
+  safeWriteJson(STORAGE_KEYS.SPEECH_RATE, rate);
 }
 
 export function loadCurrentUser(): UserProfile | null {
