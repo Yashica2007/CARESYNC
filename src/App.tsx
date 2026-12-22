@@ -1,11 +1,13 @@
 import React from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { NotificationToastStack } from '@/components/common/NotificationToastStack';
 import { VoiceControlBar } from '@/components/common/VoiceControlBar';
 import { AccessibilityProvider } from '@/contexts/AccessibilityContext';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { CareSyncProvider } from '@/contexts/CareSyncContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
+import { ToastProvider } from '@/contexts/ToastContext';
 import { AiAssistantPage } from '@/pages/AiAssistantPage';
 import { CaregiverDashboardPage } from '@/pages/CaregiverDashboardPage';
 import { ElderlyHomePage } from '@/pages/ElderlyHomePage';
@@ -129,16 +131,19 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
-        <AccessibilityProvider>
-          <AuthProvider>
-            <CareSyncProvider>
-              <BrowserRouter>
-                <AnimatedRoutes />
-                <VoiceControlBar />
-              </BrowserRouter>
-            </CareSyncProvider>
-          </AuthProvider>
-        </AccessibilityProvider>
+        <ToastProvider>
+          <AccessibilityProvider>
+            <AuthProvider>
+              <CareSyncProvider>
+                <BrowserRouter>
+                  <AnimatedRoutes />
+                  <VoiceControlBar />
+                  <NotificationToastStack />
+                </BrowserRouter>
+              </CareSyncProvider>
+            </AuthProvider>
+          </AccessibilityProvider>
+        </ToastProvider>
       </LanguageProvider>
     </MotionConfig>
   );

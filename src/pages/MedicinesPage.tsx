@@ -3,7 +3,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { BellRing, Check, CheckCircle2, Clock, Edit3, History, Pill, Plus, Trash2, XCircle } from 'lucide-react';
 import { AppFooter } from '@/components/common/AppFooter';
 import { AppHeader } from '@/components/common/AppHeader';
-import { AnimatedPage, FloatingBackdrop } from '@/components/common/MotionPrimitives';
+import { useCareSync } from '@/contexts/CareSyncContext';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { useToast } from '@/contexts/ToastContext';
+import {
+  AnimatedPage,
+  FloatingBackdrop,
+  FriendlyEmptyState,
+} from '@/components/common/MotionPrimitives';
 import { SpeakButton } from '@/components/common/SpeakButton';
 import { SubPageHeader } from '@/components/common/SubPageHeader';
 import { Badge } from '@/components/ui/badge';
@@ -11,8 +18,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/contexts/AuthContext';
-import { useCareSync } from '@/contexts/CareSyncContext';
-import { useLanguage } from '@/contexts/LanguageContext';
 import { formatDateTime } from '@/lib/utils';
 import { MedicineFrequency, MedicineRecord } from '@/types/caresync';
 
@@ -20,6 +25,7 @@ export const MedicinesPage: React.FC = () => {
   const { currentUser } = useAuth();
   const { state, addMedicine, updateMedicine, deleteMedicine, markMedicineStatus } = useCareSync();
   const { t } = useLanguage();
+  const { showToast } = useToast();
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -60,18 +66,25 @@ export const MedicinesPage: React.FC = () => {
     if (!name.trim() || !dosage.trim()) return;
     if (editingId) {
       updateMedicine(editingId, { name, dosage, time24h, frequency, notes });
+      showToast(t('settings.savedToast'), 'success', name);
     } else {
       addMedicine({ name, dosage, time24h, frequency, notes });
+      showToast(t('med.addNew'), 'success', name);
     }
     resetForm();
   };
 
   const handleMark = (med: MedicineRecord, status: 'taken' | 'missed') => {
     markMedicineStatus(med.id, status, actorName);
-    setFeedbackMsg(
+    const msg =
       status === 'taken'
         ? t('notif.medTakenBody', { name: med.name })
-        : t('notif.medMissedBody', { name: med.name })
+        : t('notif.medMissedBody', { name: med.name });
+    setFeedbackMsg(msg);
+    showToast(
+      status === 'taken' ? t('notif.medTakenTitle') : t('notif.medMissedTitle'),
+      status === 'taken' ? 'success' : 'warning',
+      msg
     );
     window.setTimeout(() => setFeedbackMsg(null), 3200);
   };
@@ -261,7 +274,7 @@ export const MedicinesPage: React.FC = () => {
             </CardHeader>
             <CardContent className="space-y-4">
               {state.medicines.length === 0 ? (
-                <p className="cs-body text-slate-600">{t('med.empty')}</p>
+                <FriendlyEmptyState icon={<Pill className="h-8 w-8" />} title={t('med.empty')} />
               ) : (
                 state.medicines.map((med) => (
                   <motion.div
@@ -354,7 +367,10 @@ export const MedicinesPage: React.FC = () => {
             </CardHeader>
             <CardContent className="space-y-3">
               {state.medicineHistory.length === 0 ? (
-                <p className="cs-body text-slate-600">{t('med.noHistory')}</p>
+                <FriendlyEmptyState
+                  icon={<History className="h-8 w-8" />}
+                  title={t('med.noHistory')}
+                />
               ) : (
                 state.medicineHistory.slice(0, 12).map((entry) => (
                   <div

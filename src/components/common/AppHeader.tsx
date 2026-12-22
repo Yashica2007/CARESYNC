@@ -4,9 +4,11 @@ import {
   Contrast,
   HeartHandshake,
   LogOut,
+  Moon,
   Settings,
   ShieldCheck,
   Siren,
+  Sun,
   UserCircle2,
 } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -14,15 +16,25 @@ import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCareSync } from '@/contexts/CareSyncContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { LANGUAGE_OPTIONS } from '@/i18n/translations';
 import { LanguageSelector } from './LanguageSelector';
+import { VoiceWaveform } from './MotionPrimitives';
 import { TextSizeControls } from './TextSizeControls';
 
 export const AppHeader: React.FC = () => {
   const { currentUser, logout, loginAsDemo } = useAuth();
   const { state } = useCareSync();
-  const { t } = useLanguage();
-  const { highContrast, setHighContrast, ttsFallbackNotice, clearTtsFallbackNotice } =
-    useAccessibility();
+  const { language, t } = useLanguage();
+  const {
+    highContrast,
+    setHighContrast,
+    darkMode,
+    setDarkMode,
+    isSpeaking,
+    isPaused,
+    ttsFallbackNotice,
+    clearTtsFallbackNotice,
+  } = useAccessibility();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -37,6 +49,9 @@ export const AppHeader: React.FC = () => {
       ? '/elderly'
       : '/caregiver'
     : '/';
+
+  const langNative =
+    LANGUAGE_OPTIONS.find((opt) => opt.code === language)?.nativeName ?? language;
 
   const handleSwitchRole = () => {
     if (!currentUser) return;
@@ -63,8 +78,8 @@ export const AppHeader: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-purple-200/70 bg-white/90 backdrop-blur-md shadow-sm cs-hc-surface">
-      <div className="h-1.5 w-full bg-gradient-to-r from-[#7C3AED] via-[#0F766E] to-[#F43F5E]" />
+    <header className="cs-glass cs-hc-surface sticky top-0 z-40 border-b-2 border-purple-200/80 bg-white/85 shadow-sm">
+      <div className="h-1.5 w-full bg-gradient-to-r from-[#7C3AED] via-[#0F766E] via-[#0284C7] to-[#F43F5E]" />
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -76,7 +91,7 @@ export const AppHeader: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="bg-gradient-to-r from-[#0F766E] to-[#7C3AED] bg-clip-text text-2xl sm:text-3xl font-black tracking-tight text-transparent cs-hc-muted">
+                <span className="bg-gradient-to-r from-[#0F766E] via-[#7C3AED] to-[#F43F5E] bg-clip-text text-2xl sm:text-3xl font-black tracking-tight text-transparent cs-hc-muted">
                   {t('app.name')}
                 </span>
                 <ShieldCheck className="h-6 w-6 text-[#16A34A]" aria-hidden="true" />
@@ -87,9 +102,23 @@ export const AppHeader: React.FC = () => {
             </div>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <LanguageSelector compact />
             <TextSizeControls />
+            <button
+              type="button"
+              onClick={() => setDarkMode(!darkMode)}
+              aria-pressed={darkMode}
+              aria-label={t('settings.darkMode')}
+              title={t('settings.darkMode')}
+              className={`inline-flex min-h-[52px] items-center gap-2 rounded-2xl border-2 px-3.5 py-2 cs-sm font-bold transition cursor-pointer ${
+                darkMode
+                  ? 'border-indigo-400 bg-indigo-950 text-amber-300'
+                  : 'border-sky-200 bg-[#E0F2FE]/80 text-[#0369A1] hover:bg-[#BAE6FD]'
+              }`}
+            >
+              {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
             <button
               type="button"
               onClick={() => setHighContrast(!highContrast)}
@@ -99,17 +128,25 @@ export const AppHeader: React.FC = () => {
               className={`inline-flex min-h-[52px] items-center gap-2 rounded-2xl border-2 px-3.5 py-2 cs-sm font-bold transition cursor-pointer ${
                 highContrast
                   ? 'border-black bg-black text-yellow-300'
-                  : 'border-purple-200 bg-[#EDE9FE]/70 text-[#5B21B6] hover:bg-[#DDD6FE]'
+                  : 'border-purple-200 bg-[#EDE9FE]/80 text-[#5B21B6] hover:bg-[#DDD6FE]'
               }`}
             >
               <Contrast className="h-5 w-5" />
-              <span className="hidden lg:inline">{t('settings.highContrast')}</span>
+              <span className="hidden xl:inline">{t('settings.highContrast')}</span>
             </button>
           </div>
         </div>
 
+        {/* Live Speaking Language Indicator */}
+        {isSpeaking && (
+          <div className="mt-2.5 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#0F766E] px-4 py-1.5 cs-sm font-bold text-white shadow">
+            <VoiceWaveform active paused={isPaused} />
+            <span>{t('voice.readingLang', { lang: langNative })}</span>
+          </div>
+        )}
+
         {currentUser && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <UserCircle2 className="h-7 w-7 text-[#7C3AED]" />
               <span className="cs-body font-bold text-[#0F172A]">{currentUser.name}</span>
@@ -132,7 +169,7 @@ export const AppHeader: React.FC = () => {
 
               <Link
                 to="/notifications"
-                className="relative inline-flex min-h-[50px] items-center gap-2 rounded-2xl border-2 border-sky-200 bg-[#E0F2FE]/70 px-4 py-2 cs-sm font-bold text-[#0369A1] hover:bg-[#BAE6FD] cs-hc-surface"
+                className="relative inline-flex min-h-[50px] items-center gap-2 rounded-2xl border-2 border-sky-200 bg-[#E0F2FE]/80 px-4 py-2 cs-sm font-bold text-[#0369A1] hover:bg-[#BAE6FD] cs-hc-surface"
               >
                 <Bell className="h-6 w-6" />
                 <span className="hidden sm:inline">{t('common.notifications')}</span>
@@ -145,7 +182,7 @@ export const AppHeader: React.FC = () => {
 
               <Link
                 to="/settings"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-2xl border-2 border-teal-200 bg-[#CCFBF1]/70 px-4 py-2 cs-sm font-bold text-[#0F766E] hover:bg-[#99F6E4] cs-hc-surface"
+                className="inline-flex min-h-[50px] items-center gap-2 rounded-2xl border-2 border-teal-200 bg-[#CCFBF1]/80 px-4 py-2 cs-sm font-bold text-[#0F766E] hover:bg-[#99F6E4] cs-hc-surface"
               >
                 <Settings className="h-6 w-6" />
                 <span className="hidden sm:inline">{t('common.settings')}</span>

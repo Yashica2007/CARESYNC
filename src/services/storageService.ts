@@ -11,6 +11,7 @@ export const STORAGE_KEYS = {
   LANGUAGE: 'caresync_language_v1',
   TEXT_SIZE: 'caresync_text_size_v1',
   HIGH_CONTRAST: 'caresync_high_contrast_v1',
+  DARK_MODE: 'caresync_dark_mode_v1',
   TTS_ENABLED: 'caresync_tts_enabled_v1',
   SPEECH_RATE: 'caresync_speech_rate_v1',
   CURRENT_USER: 'caresync_current_user_v1',
@@ -65,6 +66,14 @@ export function loadHighContrast(): boolean {
 
 export function saveHighContrast(enabled: boolean): void {
   safeWriteJson(STORAGE_KEYS.HIGH_CONTRAST, enabled);
+}
+
+export function loadDarkMode(): boolean {
+  return safeReadJson<boolean>(STORAGE_KEYS.DARK_MODE, false);
+}
+
+export function saveDarkMode(enabled: boolean): void {
+  safeWriteJson(STORAGE_KEYS.DARK_MODE, enabled);
 }
 
 export function loadTtsEnabled(): boolean {

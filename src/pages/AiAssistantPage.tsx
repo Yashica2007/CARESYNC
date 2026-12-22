@@ -6,6 +6,7 @@ import { AppHeader } from '@/components/common/AppHeader';
 import {
   AnimatedPage,
   FloatingBackdrop,
+  SkeletonCard,
   VoiceWaveform,
 } from '@/components/common/MotionPrimitives';
 import { SpeakButton } from '@/components/common/SpeakButton';
@@ -195,9 +196,12 @@ export const AiAssistantPage: React.FC = () => {
                 ))}
 
                 {loading && (
-                  <div className="flex items-center gap-2 cs-body font-semibold text-[#7C3AED]">
-                    <VoiceWaveform active />
-                    <span>{t('common.loading')}</span>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 cs-body font-semibold text-[#7C3AED]">
+                      <VoiceWaveform active />
+                      <span>{t('common.loading')}</span>
+                    </div>
+                    <SkeletonCard lines={2} />
                   </div>
                 )}
               </div>

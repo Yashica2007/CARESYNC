@@ -28,7 +28,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 
 export const LandingPage: React.FC = () => {
   const { loginAsDemo, currentUser } = useAuth();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const navigate = useNavigate();
 
   const handleDemo = (role: 'elderly' | 'caregiver') => {
@@ -42,7 +42,13 @@ export const LandingPage: React.FC = () => {
       <AppHeader />
 
       <AnimatedPage className="flex-1">
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 space-y-8">
+        <motion.main
+          key={language}
+          initial={{ opacity: 0.75 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.2 }}
+          className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 space-y-8"
+        >
           {/* FIRST SCREEN PRIORITY: Immediate SOS Highlight above the fold */}
           <AnimatedSection delay={0.02}>
             <SosSection compact />
@@ -220,7 +226,7 @@ export const LandingPage: React.FC = () => {
               />
             </div>
           </AnimatedSection>
-        </main>
+        </motion.main>
       </AnimatedPage>
 
       <AppFooter />

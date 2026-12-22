@@ -34,11 +34,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useCareSync } from '@/contexts/CareSyncContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useToast } from '@/contexts/ToastContext';
 import { formatDateTime } from '@/lib/utils';
 
 export const HealthPage: React.FC = () => {
   const { state, addHealthReading } = useCareSync();
   const { t } = useLanguage();
+  const { showToast } = useToast();
 
   const [heartRate, setHeartRate] = useState('75');
   const [systolicBp, setSystolicBp] = useState('124');
@@ -94,6 +96,7 @@ export const HealthPage: React.FC = () => {
       bloodSugar: sugar,
       weight: wt,
     });
+    showToast(t('notif.healthAddedTitle'), 'success', `BP ${sys}/${dia} • HR ${hr}`);
   };
 
   const chartData = state.healthReadings.map((r) => ({

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Pause, Play, Square } from 'lucide-react';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { LANGUAGE_OPTIONS } from '@/i18n/translations';
 import { VoiceWaveform } from './MotionPrimitives';
 
 const SPEED_OPTIONS = [0.8, 0.95, 1.15];
@@ -19,7 +20,10 @@ export const VoiceControlBar: React.FC = () => {
     resumeSpeaking,
     stopSpeaking,
   } = useAccessibility();
-  const { t } = useLanguage();
+  const { language, speechLang, t } = useLanguage();
+
+  const langNative =
+    LANGUAGE_OPTIONS.find((opt) => opt.code === language)?.nativeName ?? language;
 
   return (
     <AnimatePresence>
@@ -38,9 +42,11 @@ export const VoiceControlBar: React.FC = () => {
                 <VoiceWaveform active paused={isPaused} />
               </div>
               <div className="min-w-0">
-                <p className="cs-sm font-extrabold">
-                  {isPaused ? t('voice.paused') : t('voice.speakingNow')}
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="cs-sm font-extrabold">
+                    {isPaused ? t('voice.paused') : t('voice.readingLang', { lang: `${langNative} (${speechLang})` })}
+                  </p>
+                </div>
                 {currentText && (
                   <p className="truncate text-sm text-teal-100">{currentText}</p>
                 )}

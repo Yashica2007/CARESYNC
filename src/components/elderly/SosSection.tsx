@@ -13,6 +13,7 @@ import {
 import { useAuth } from '@/contexts/AuthContext';
 import { useCareSync } from '@/contexts/CareSyncContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useToast } from '@/contexts/ToastContext';
 import { formatDateTime } from '@/lib/utils';
 import { EmergencyAlert, LocationInfo } from '@/types/caresync';
 
@@ -59,9 +60,11 @@ export const SosSection: React.FC<{ compact?: boolean }> = ({ compact = false })
   const { currentUser } = useAuth();
   const { state, triggerSosAlert } = useCareSync();
   const { t } = useLanguage();
+  const { showToast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [activatingRipple, setActivatingRipple] = useState(false);
   const [sending, setSending] = useState(false);
   const [sentAlert, setSentAlert] = useState<EmergencyAlert | null>(null);
 
@@ -74,6 +77,14 @@ export const SosSection: React.FC<{ compact?: boolean }> = ({ compact = false })
     }
   }, [searchParams, setSearchParams]);
 
+  const handleTapSos = () => {
+    setActivatingRipple(true);
+    window.setTimeout(() => {
+      setActivatingRipple(false);
+      setConfirmOpen(true);
+    }, 240);
+  };
+
   const handleConfirmSos = async () => {
     setSending(true);
     const loc = await requestBrowserCoordinates();
@@ -85,65 +96,100 @@ export const SosSection: React.FC<{ compact?: boolean }> = ({ compact = false })
     setSending(false);
     setConfirmOpen(false);
     setSentAlert(alert);
+    showToast(
+      t('sos.localAlertNote'),
+      'danger',
+      loc.status === 'available' ? t('sos.locationGranted') : t('sos.locationDenied')
+    );
   };
 
   return (
-    <section aria-label="Emergency SOS" className="space-y-4">
-      <div className="relative">
-        <div
-          aria-hidden="true"
-          className="cs-hc-bg-hide pointer-events-none absolute -inset-1.5 rounded-[2rem] bg-gradient-to-r from-[#DC2626]/35 via-[#F43F5E]/35 to-[#FB7185]/35 blur-md animate-pulse"
-        />
-        <motion.button
-          id="caresync-sos-trigger"
-          type="button"
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.985 }}
-          onClick={() => setConfirmOpen(true)}
-          className={`animate-sos-pulse relative flex w-full items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#DC2626] via-[#E11D48] to-[#FB7185] px-6 py-5 text-white shadow-2xl transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-300 cursor-pointer ${
-            compact ? 'min-h-[100px] sm:min-h-[112px]' : 'min-h-[116px] sm:min-h-[132px]'
-          }`}
-        >
-          <div className="flex items-center gap-4 sm:gap-6">
-            <motion.div
-              animate={{ scale: [1, 1.08, 1] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 items-center justify-center rounded-2xl bg-white/20 ring-4 ring-white/30"
-            >
-              <Siren className="h-10 w-10 sm:h-12 sm:w-12 text-white" aria-hidden="true" />
-            </motion.div>
+    <section
+      aria-label="Emergency SOS"
+      className="cs-glass cs-hc-surface relative overflow-hidden rounded-[2.25rem] border-2 border-rose-300/90 bg-gradient-to-br from-rose-100/95 via-red-50/90 to-orange-100/90 p-5 sm:p-8 shadow-xl"
+    >
+      {/* Distinctive Emergency Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="cs-hc-bg-hide pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#DC2626]/25 via-[#F43F5E]/25 to-[#FB923C]/20 blur-3xl"
+      />
 
-            <div className="text-left">
-              <div className="text-2xl sm:text-4xl font-black tracking-wide drop-shadow-sm">
-                {t('sos.mainTitle')}
-              </div>
-              <p className="cs-lg font-extrabold text-rose-50 mt-0.5">{t('sos.tapSupport')}</p>
-              <p className="cs-sm font-medium text-rose-100 hidden sm:block">{t('home.sosSub')}</p>
-            </div>
-          </div>
+      <div className="relative z-10 flex flex-col items-center text-center gap-5">
+        <div className="inline-flex items-center gap-2 rounded-full border border-rose-300 bg-white/90 px-4 py-1.5 cs-sm font-extrabold text-[#DC2626] shadow-sm">
+          <ShieldAlert className="h-5 w-5" />
+          <span>{t('sos.mainTitle')}</span>
+        </div>
 
-          <span className="hidden md:inline-flex shrink-0 items-center gap-2 rounded-2xl bg-white px-5 py-3 cs-body font-black text-[#DC2626] shadow-md">
-            <ShieldAlert className="h-6 w-6" />
-            <span>{t('home.sosLabel')}</span>
-          </span>
-        </motion.button>
-      </div>
+        {/* HUGE PERFECTLY CIRCULAR SOS BUTTON */}
+        <div className="relative flex items-center justify-center py-2">
+          {/* Concentric pulsing outer halo rings */}
+          <motion.span
+            aria-hidden="true"
+            animate={{ scale: [1, 1.24, 1], opacity: [0.55, 0, 0.55] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            className="cs-hc-bg-hide pointer-events-none absolute h-64 w-64 sm:h-72 sm:w-72 rounded-full border-4 border-[#F43F5E]/50"
+          />
+          <motion.span
+            aria-hidden="true"
+            animate={{ scale: [1, 1.38, 1], opacity: [0.35, 0, 0.35] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: 0.45 }}
+            className="cs-hc-bg-hide pointer-events-none absolute h-64 w-64 sm:h-72 sm:w-72 rounded-full bg-gradient-to-r from-[#DC2626]/20 to-[#FB7185]/20"
+          />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <SpeakButton
-          id="sos-instruction-speak"
-          text={`${t('sos.mainTitle')}. ${t('sos.tapSupport')} ${t('home.sosSub')}`}
-        />
+          {/* Activation burst ring when tapped */}
+          <AnimatePresence>
+            {activatingRipple && (
+              <motion.span
+                aria-hidden="true"
+                initial={{ scale: 0.9, opacity: 0.9 }}
+                animate={{ scale: 1.55, opacity: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35 }}
+                className="pointer-events-none absolute h-60 w-60 rounded-full border-4 border-[#DC2626]"
+              />
+            )}
+          </AnimatePresence>
+
+          <motion.button
+            id="caresync-sos-trigger"
+            type="button"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.94 }}
+            onClick={handleTapSos}
+            aria-label={`${t('home.sosLabel')} — ${t('sos.tapForHelp')}`}
+            className={`animate-sos-pulse animate-heartbeat relative flex flex-col items-center justify-center rounded-full border-4 border-white/80 bg-gradient-to-br from-[#DC2626] via-[#E11D48] to-[#FB7185] p-4 text-white shadow-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-400 cursor-pointer ${
+              compact
+                ? 'h-56 w-56 sm:h-64 sm:w-64'
+                : 'h-60 w-60 sm:h-72 sm:w-72'
+            }`}
+          >
+            <Siren className="h-12 w-12 sm:h-14 sm:w-14 text-white drop-shadow" aria-hidden="true" />
+            <span className="mt-1 text-5xl sm:text-6xl font-black tracking-widest drop-shadow-md leading-none">
+              {t('home.sosLabel')}
+            </span>
+            <span className="mt-2 max-w-[180px] text-sm sm:text-base font-extrabold uppercase tracking-wide text-rose-50 leading-tight">
+              {t('sos.tapForHelp')}
+            </span>
+          </motion.button>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <p className="cs-body font-bold text-[#0F172A] cs-hc-muted">{t('home.sosSub')}</p>
+          <SpeakButton
+            id="sos-instruction-speak"
+            text={`${t('sos.mainTitle')}. ${t('sos.tapForHelp')}. ${t('home.sosSub')}`}
+          />
+        </div>
       </div>
 
       <AnimatePresence>
         {sentAlert && (
           <motion.div
             role="status"
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            initial={{ opacity: 0, y: 12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8 }}
-            className="cs-hc-surface rounded-3xl border-2 border-[#16A34A] bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-6 shadow-lg space-y-3"
+            exit={{ opacity: 0, y: -10 }}
+            className="relative z-10 mt-6 cs-hc-surface rounded-3xl border-2 border-[#16A34A] bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-6 shadow-lg space-y-3 text-left"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
@@ -205,11 +251,15 @@ export const SosSection: React.FC<{ compact?: boolean }> = ({ compact = false })
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent className="border-4 border-[#DC2626] bg-gradient-to-b from-rose-50 via-white to-white">
-          <div className="space-y-5 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="space-y-5 text-center"
+          >
             <motion.div
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ duration: 1.4, repeat: Infinity }}
-              className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#DC2626] to-[#FB7185] text-white shadow-lg"
+              className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#DC2626] to-[#FB7185] text-white shadow-xl"
             >
               <Siren className="h-12 w-12" />
             </motion.div>
@@ -247,7 +297,7 @@ export const SosSection: React.FC<{ compact?: boolean }> = ({ compact = false })
                 {t('home.sosCancel')}
               </Button>
             </div>
-          </div>
+          </motion.div>
         </DialogContent>
       </Dialog>
     </section>

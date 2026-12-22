@@ -51,25 +51,40 @@ export default {
       keyframes: {
         'sos-pulse': {
           '0%, 100%': {
-            boxShadow: '0 0 0 0 rgba(220, 38, 38, 0.55), 0 18px 36px -12px rgba(220, 38, 38, 0.45)',
+            boxShadow:
+              '0 0 0 0 rgba(220, 38, 38, 0.55), 0 0 40px rgba(244, 63, 94, 0.45)',
           },
           '50%': {
-            boxShadow: '0 0 0 18px rgba(220, 38, 38, 0), 0 22px 44px -10px rgba(244, 63, 94, 0.5)',
+            boxShadow:
+              '0 0 0 26px rgba(220, 38, 38, 0), 0 0 65px rgba(251, 113, 133, 0.65)',
           },
+        },
+        'heartbeat': {
+          '0%, 100%': { transform: 'scale(1)' },
+          '14%': { transform: 'scale(1.045)' },
+          '28%': { transform: 'scale(1)' },
+          '42%': { transform: 'scale(1.03)' },
+          '70%': { transform: 'scale(1)' },
+        },
+        'gradient-shift': {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
         },
         'mesh-float': {
           '0%, 100%': { transform: 'translate3d(0px, 0px, 0px) scale(1)' },
-          '50%': { transform: 'translate3d(18px, -16px, 0px) scale(1.06)' },
+          '50%': { transform: 'translate3d(22px, -20px, 0px) scale(1.08)' },
         },
         'wave-bar': {
-          '0%, 100%': { transform: 'scaleY(0.35)' },
+          '0%, 100%': { transform: 'scaleY(0.32)' },
           '50%': { transform: 'scaleY(1)' },
         },
       },
       animation: {
-        'sos-pulse': 'sos-pulse 2.2s ease-in-out infinite',
-        'mesh-float': 'mesh-float 10s ease-in-out infinite',
-        'wave-bar': 'wave-bar 0.8s ease-in-out infinite',
+        'sos-pulse': 'sos-pulse 2s ease-in-out infinite',
+        'heartbeat': 'heartbeat 2.4s ease-in-out infinite',
+        'gradient-shift': 'gradient-shift 16s ease infinite',
+        'mesh-float': 'mesh-float 11s ease-in-out infinite',
+        'wave-bar': 'wave-bar 0.75s ease-in-out infinite',
       },
     },
   },

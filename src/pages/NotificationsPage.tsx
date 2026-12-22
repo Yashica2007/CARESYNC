@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Bell, CheckCheck, HeartPulse, Pill, Siren, Users } from 'lucide-react';
 import { AppFooter } from '@/components/common/AppFooter';
 import { AppHeader } from '@/components/common/AppHeader';
-import { AnimatedPage, FloatingBackdrop } from '@/components/common/MotionPrimitives';
+import { AnimatedPage, FloatingBackdrop, FriendlyEmptyState } from '@/components/common/MotionPrimitives';
 import { SpeakButton } from '@/components/common/SpeakButton';
 import { SubPageHeader } from '@/components/common/SubPageHeader';
 import { Badge } from '@/components/ui/badge';
@@ -60,12 +60,7 @@ export const NotificationsPage: React.FC = () => {
           </div>
 
           {items.length === 0 ? (
-            <Card>
-              <CardContent className="p-8 text-center cs-lg text-slate-600">
-                <Bell className="mx-auto mb-3 h-10 w-10 text-slate-400" />
-                {t('notif.empty')}
-              </CardContent>
-            </Card>
+            <FriendlyEmptyState icon={<Bell className="h-8 w-8" />} title={t('notif.empty')} />
           ) : (
             <div className="space-y-4">
               {items.map((item, index) => {

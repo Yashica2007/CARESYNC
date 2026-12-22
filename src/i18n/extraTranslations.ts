@@ -4,6 +4,7 @@ const extraEn = {
   'brand.safetyCare': 'CareSync – Your Safety, Our Care.',
   'sos.mainTitle': 'SOS – EMERGENCY HELP',
   'sos.tapSupport': 'Need help? Tap here.',
+  'sos.tapForHelp': 'TAP FOR EMERGENCY HELP',
   'sos.shortcut': 'Emergency SOS',
   'sos.localAlertNote': 'Local Demo Alert Recorded (This Browser Only)',
   'sos.remoteNotConfigured':
@@ -29,6 +30,11 @@ const extraEn = {
 
   'settings.highContrast': 'High-Contrast Mode',
   'settings.highContrastDesc': 'Boosts borders and text contrast for effortless reading.',
+  'settings.darkMode': 'Dark Theme',
+  'settings.darkModeDesc': 'Gentle deep indigo and teal backdrop for evening comfort.',
+  'voice.readingLang': 'Reading in {{lang}}',
+  'toast.languageChanged': 'Language switched to {{lang}}',
+  'home.clickToExplore': 'Tap card to expand or open full view',
 
   'ai.q1': 'When should I take my medicine?',
   'ai.q2': 'How can I contact my caregiver?',
@@ -71,6 +77,7 @@ const extraTa: ExtraDict = {
   'brand.safetyCare': 'CareSync – உங்கள் பாதுகாப்பு, எங்கள் அக்கறை.',
   'sos.mainTitle': 'SOS – அவசர உதவி',
   'sos.tapSupport': 'உதவி வேண்டுமா? இங்கே தட்டவும்.',
+  'sos.tapForHelp': 'அவசர உதவிக்கு இங்கே தட்டவும்',
   'sos.shortcut': 'அவசர SOS',
   'sos.localAlertNote': 'உள்ளூர் மாதிரி எச்சரிக்கை பதிவு செய்யப்பட்டது (இந்த உலாவி மட்டும்)',
   'sos.remoteNotConfigured':
@@ -96,6 +103,11 @@ const extraTa: ExtraDict = {
 
   'settings.highContrast': 'உயர்-மாறுபாடு பயன்முறை (High Contrast)',
   'settings.highContrastDesc': 'எளிதாகப் படிக்க எழுத்து மற்றும் ஓரங்களைத் தெளிவாக்கும்.',
+  'settings.darkMode': 'இருண்ட தீம் (Dark Mode)',
+  'settings.darkModeDesc': 'இரவு நேர வசதிக்கான ஆழமான நீல-பச்சை பின்னணி.',
+  'voice.readingLang': '{{lang}} மொழியில் படிக்கிறது',
+  'toast.languageChanged': 'மொழி {{lang}} ஆக மாற்றப்பட்டது',
+  'home.clickToExplore': 'விவரங்களைப் பார்க்க தட்டவும்',
 
   'ai.q1': 'நான் என் மருந்தை எப்போது எடுக்க வேண்டும்?',
   'ai.q2': 'என் பராமரிப்பாளரை எப்படித் தொடர்பு கொள்வது?',
@@ -135,6 +147,7 @@ const extraHi: ExtraDict = {
   'brand.safetyCare': 'CareSync – आपकी सुरक्षा, हमारी देखभाल।',
   'sos.mainTitle': 'SOS – आपातकालीन सहायता',
   'sos.tapSupport': 'मदद चाहिए? यहाँ दबाएं।',
+  'sos.tapForHelp': 'आपातकालीन मदद के लिए दबाएं',
   'sos.shortcut': 'आपातकालीन SOS',
   'sos.localAlertNote': 'स्थानीय डेमो अलर्ट दर्ज किया गया (केवल यह ब्राउज़र)',
   'sos.remoteNotConfigured':
@@ -160,6 +173,11 @@ const extraHi: ExtraDict = {
 
   'settings.highContrast': 'हाई-कंट्रास्ट मोड',
   'settings.highContrastDesc': 'आसान पढ़ने के लिए बॉर्डर और टेक्स्ट को और स्पष्ट बनाता है।',
+  'settings.darkMode': 'डार्क थीम (Dark Mode)',
+  'settings.darkModeDesc': 'शाम के समय आंखों के आराम के लिए गहरा नीला-टील्स बैकग्राउंड।',
+  'voice.readingLang': '{{lang}} में बोल रहा है',
+  'toast.languageChanged': 'भाषा {{lang}} में बदली गई',
+  'home.clickToExplore': 'विवरण देखने के लिए टैप करें',
 
   'ai.q1': 'मुझे अपनी दवा कब लेनी चाहिए?',
   'ai.q2': 'मैं अपने देखभालकर्ता से कैसे संपर्क करूँ?',
@@ -199,6 +217,7 @@ const extraTe: ExtraDict = {
   'brand.safetyCare': 'CareSync – మీ భద్రత, మా సంరక్షణ.',
   'sos.mainTitle': 'SOS – అత్యవసర సహాయం',
   'sos.tapSupport': 'సహాయం కావాలా? ఇక్కడ నొక్కండి.',
+  'sos.tapForHelp': 'అత్యవసర సహాయం కోసం నొక్కండి',
   'sos.shortcut': 'అత్యవసర SOS',
   'sos.localAlertNote': 'స్థానిక డెమో హెచ్చరిక నమోదైంది (ఈ బ్రౌజర్ మాత్రమే)',
   'sos.remoteNotConfigured':
@@ -224,6 +243,11 @@ const extraTe: ExtraDict = {
 
   'settings.highContrast': 'హై-కాంట్రాస్ట్ మోడ్',
   'settings.highContrastDesc': 'సులభంగా చదవడానికి అక్షరాలు మరియు అంచులను స్పష్టంగా చూపుతుంది.',
+  'settings.darkMode': 'డార్క్ థీమ్ (Dark Mode)',
+  'settings.darkModeDesc': 'సాయంత్రం కళ్ళకు సౌకర్యవంతమైన గాఢ నీలపు-టీల్ నేపథ్యం.',
+  'voice.readingLang': '{{lang}} భాషలో చదువుతోంది',
+  'toast.languageChanged': 'భాష {{lang}}కి మార్చబడింది',
+  'home.clickToExplore': 'వివరాలు చూడటానికి నొక్కండి',
 
   'ai.q1': 'నేను నా మందును ఎప్పుడు వేసుకోవాలి?',
   'ai.q2': 'నా సంరక్షకుని ఎలా సంప్రదించాలి?',
@@ -263,6 +287,7 @@ const extraMl: ExtraDict = {
   'brand.safetyCare': 'CareSync – നിങ്ങളുടെ സുരക്ഷ, ഞങ്ങളുടെ കരുതൽ.',
   'sos.mainTitle': 'SOS – അടിയന്തര സഹായം',
   'sos.tapSupport': 'സഹായം വേണോ? ഇവിടെ ടാപ്പ് ചെയ്യുക.',
+  'sos.tapForHelp': 'അടിയന്തര സഹായത്തിനായി ടാപ്പ് ചെയ്യുക',
   'sos.shortcut': 'അടിയന്തര SOS',
   'sos.localAlertNote': 'പ്രാദേശിക ഡെമോ അലർട്ട് രേഖപ്പെടുത്തി (ഈ ബ്രൗസർ മാത്രം)',
   'sos.remoteNotConfigured':
@@ -288,6 +313,11 @@ const extraMl: ExtraDict = {
 
   'settings.highContrast': 'ഹൈ-കോൺട്രാസ്റ്റ് മോഡ്',
   'settings.highContrastDesc': 'എളുപ്പത്തിൽ വായിക്കാൻ അക്ഷരങ്ങളും ബോർഡറുകളും വ്യക്തമാക്കുന്നു.',
+  'settings.darkMode': 'ഡാർക്ക് തീം (Dark Mode)',
+  'settings.darkModeDesc': 'രാത്രിയിലെ സൗകര്യത്തിനായി ആഴത്തിലുള്ള ഇൻഡിഗോ-ടീൽ പശ്ചാത്തലം.',
+  'voice.readingLang': '{{lang}} ഭാഷയിൽ വായിക്കുന്നു',
+  'toast.languageChanged': 'ഭാഷ {{lang}} ആയി മാറ്റി',
+  'home.clickToExplore': 'വിവരങ്ങൾ കാണാൻ ടാപ്പ് ചെയ്യുക',
 
   'ai.q1': 'ഞാൻ എപ്പോഴാണ് മരുന്ന് കഴിക്കേണ്ടത്?',
   'ai.q2': 'എന്റെ പരിചാരകനെ എങ്ങനെ ബന്ധപ്പെടാം?',
@@ -327,6 +357,7 @@ const extraKn: ExtraDict = {
   'brand.safetyCare': 'CareSync – ನಿಮ್ಮ ಸುರಕ್ಷತೆ, ನಮ್ಮ ಕಾಳಜಿ.',
   'sos.mainTitle': 'SOS – ತುರ್ತು ಸಹಾಯ',
   'sos.tapSupport': 'ಸಹಾಯ ಬೇಕೇ? ಇಲ್ಲಿ ಒತ್ತಿರಿ.',
+  'sos.tapForHelp': 'ತುರ್ತು ಸಹಾಯಕ್ಕಾಗಿ ಒತ್ತಿರಿ',
   'sos.shortcut': 'ತುರ್ತು SOS',
   'sos.localAlertNote': 'ಸ್ಥಳೀಯ ಡೆಮೊ ಎಚ್ಚರಿಕೆ ದಾಖಲಾಗಿದೆ (ಈ ಬ್ರೌಸರ್ ಮಾತ್ರ)',
   'sos.remoteNotConfigured':
@@ -352,6 +383,11 @@ const extraKn: ExtraDict = {
 
   'settings.highContrast': 'ಹೈ-ಕಾಂಟ್ರಾಸ್ಟ್ ಮೋಡ್',
   'settings.highContrastDesc': 'ಸುಲಭವಾಗಿ ಓದಲು ಪಠ್ಯ ಮತ್ತು ಅಂಚುಗಳನ್ನು ಸ್ಪಷ್ಟಗೊಳಿಸುತ್ತದೆ.',
+  'settings.darkMode': 'ಡಾರ್ಕ್ ಥೀಮ್ (Dark Mode)',
+  'settings.darkModeDesc': 'ಸಂಜೆಯ ಆರಾಮಕ್ಕಾಗಿ ಆಳವಾದ ಇಂಡಿಗೋ-ಟೀಲ್ ಹಿನ್ನೆಲೆ.',
+  'voice.readingLang': '{{lang}} ಭಾಷೆಯಲ್ಲಿ ಓದುತ್ತಿದೆ',
+  'toast.languageChanged': 'ಭಾಷೆಯನ್ನು {{lang}} ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ',
+  'home.clickToExplore': 'ವಿವರಗಳನ್ನು ನೋಡಲು ಒತ್ತಿರಿ',
 
   'ai.q1': 'ನಾನು ನನ್ನ ಔಷಧಿಯನ್ನು ಯಾವಾಗ ತೆಗೆದುಕೊಳ್ಳಬೇಕು?',
   'ai.q2': 'ನನ್ನ ಆರೈಕೆದಾರರನ್ನು ಹೇಗೆ ಸಂಪರ್ಕಿಸುವುದು?',

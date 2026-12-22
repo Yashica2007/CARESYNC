@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Contrast, LogOut, MapPin, RotateCcw, Save, Volume2 } from 'lucide-react';
+import { Contrast, LogOut, MapPin, Moon, RotateCcw, Save, Volume2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AppFooter } from '@/components/common/AppFooter';
 import { AppHeader } from '@/components/common/AppHeader';
@@ -15,6 +15,7 @@ import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCareSync } from '@/contexts/CareSyncContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useToast } from '@/contexts/ToastContext';
 
 const SPEED_CHOICES = [0.75, 0.95, 1.15, 1.3];
 
@@ -30,6 +31,8 @@ export const SettingsPage: React.FC = () => {
   const {
     highContrast,
     setHighContrast,
+    darkMode,
+    setDarkMode,
     ttsEnabled,
     setTtsEnabled,
     speechRate,
@@ -39,6 +42,7 @@ export const SettingsPage: React.FC = () => {
     speak,
   } = useAccessibility();
   const { speechLang, t } = useLanguage();
+  const { showToast } = useToast();
   const navigate = useNavigate();
 
   const [name, setName] = useState(currentUser?.name || state.elderlyUser.name);
@@ -64,6 +68,7 @@ export const SettingsPage: React.FC = () => {
       });
     }
     setSavedMsg(true);
+    showToast(t('settings.savedToast'), 'success');
     setTimeout(() => setSavedMsg(false), 2500);
   };
 
@@ -89,6 +94,7 @@ export const SettingsPage: React.FC = () => {
   const handleReset = () => {
     resetDemoData();
     setSavedMsg(true);
+    showToast(t('settings.resetDemo'), 'info');
     setTimeout(() => setSavedMsg(false), 2500);
   };
 
@@ -124,6 +130,23 @@ export const SettingsPage: React.FC = () => {
               <div className="space-y-2">
                 <p className="cs-body font-bold">{t('common.textSize')}</p>
                 <TextSizeControls showFullLabels />
+              </div>
+
+              <div className="cs-hc-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-sky-200 bg-[#E0F2FE]/50 p-4">
+                <div className="flex items-start gap-3">
+                  <Moon className="h-7 w-7 text-[#0369A1] mt-0.5" />
+                  <div>
+                    <p className="cs-body font-bold">{t('settings.darkMode')}</p>
+                    <p className="cs-sm text-slate-700 cs-hc-muted">
+                      {t('settings.darkModeDesc')}
+                    </p>
+                  </div>
+                </div>
+                <Switch
+                  checked={darkMode}
+                  onCheckedChange={setDarkMode}
+                  aria-label={t('settings.darkMode')}
+                />
               </div>
 
               <div className="cs-hc-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-purple-200 bg-[#EDE9FE]/40 p-4">

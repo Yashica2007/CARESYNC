@@ -1,9 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
+  loadDarkMode,
   loadHighContrast,
   loadSpeechRate,
   loadTextSize,
   loadTtsEnabled,
+  saveDarkMode,
   saveHighContrast,
   saveSpeechRate,
   saveTextSize,
@@ -17,6 +19,8 @@ interface AccessibilityContextValue {
   setTextSize: (size: TextSizeOption) => void;
   highContrast: boolean;
   setHighContrast: (enabled: boolean) => void;
+  darkMode: boolean;
+  setDarkMode: (enabled: boolean) => void;
   ttsEnabled: boolean;
   setTtsEnabled: (enabled: boolean) => void;
   speechRate: number;
@@ -51,6 +55,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
   const { speechLang, t } = useLanguage();
   const [textSize, setTextSizeState] = useState<TextSizeOption>(() => loadTextSize());
   const [highContrast, setHighContrastState] = useState<boolean>(() => loadHighContrast());
+  const [darkMode, setDarkModeState] = useState<boolean>(() => loadDarkMode());
   const [ttsEnabled, setTtsEnabledState] = useState<boolean>(() => loadTtsEnabled());
   const [speechRate, setSpeechRateState] = useState<number>(() => loadSpeechRate());
 
@@ -68,6 +73,10 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     document.documentElement.setAttribute('data-high-contrast', highContrast ? 'true' : 'false');
   }, [highContrast]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -91,6 +100,11 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
   const setHighContrast = (enabled: boolean) => {
     setHighContrastState(enabled);
     saveHighContrast(enabled);
+  };
+
+  const setDarkMode = (enabled: boolean) => {
+    setDarkModeState(enabled);
+    saveDarkMode(enabled);
   };
 
   const setSpeechRate = (rate: number) => {
@@ -210,6 +224,8 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
         setTextSize,
         highContrast,
         setHighContrast,
+        darkMode,
+        setDarkMode,
         ttsEnabled,
         setTtsEnabled,
         speechRate,
