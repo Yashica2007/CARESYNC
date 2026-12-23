@@ -71,9 +71,9 @@ const extraEn = {
 
   'auth.supabaseBanner':
     'Sign in with your verified CareSync email and password, or use a 1-tap Demo profile below.',
-  'auth.verifyEmailTitle': 'Check Your Email to Verify Your Account',
+  'auth.verifyEmailTitle': 'Registration Successful — Verify Your Email',
   'auth.verifyEmailBody':
-    'We sent a verification link to {{email}}. Please open your email inbox (or spam folder) and click the link to confirm your account before signing in.',
+    'Registration successful! Please check your email ({{email}}) and verify your account before signing in.',
   'auth.goToSignIn': 'Go to Sign In',
   'auth.emailNotConfirmed':
     'Please verify your email address first using the confirmation link sent to your inbox.',
@@ -177,9 +177,9 @@ const extraTa: ExtraDict = {
 
   'auth.supabaseBanner':
     'உங்கள் சரிபார்க்கப்பட்ட CareSync மின்னஞ்சல் மற்றும் கடவுச்சொல்லால் உள்நுழையவும், அல்லது கீழுள்ள மாதிரி கணக்கைத் தட்டவும்.',
-  'auth.verifyEmailTitle': 'மின்னஞ்சலைச் சரிபார்க்கவும்',
+  'auth.verifyEmailTitle': 'பதிவு வெற்றி — உங்கள் மின்னஞ்சலைச் சரிபார்க்கவும்',
   'auth.verifyEmailBody':
-    '{{email}} முகவரிக்கு சரிபார்ப்பு இணைப்பு அனுப்பப்பட்டுள்ளது. உள்நுழைவதற்கு முன் உங்கள் மின்னஞ்சல் இன்பாக்ஸ் அல்லது ஸ்பேம் கோப்புறையில் உள்ள இணைப்பைத் தட்டவும்.',
+    'பதிவு வெற்றிகரமாக முடிந்தது! உள்நுழைவதற்கு முன் உங்கள் மின்னஞ்சலை ({{email}}) சரிபார்த்து கணக்கை உறுதிப்படுத்தவும்.',
   'auth.goToSignIn': 'உள்நுழைவு பக்கத்திற்குச் செல்',
   'auth.emailNotConfirmed':
     'முதலில் உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்ட சரிபார்ப்பு இணைப்பைப் பயன்படுத்தி கணக்கை உறுதிப்படுத்தவும்.',
@@ -280,9 +280,9 @@ const extraHi: ExtraDict = {
 
   'auth.supabaseBanner':
     'अपने सत्यापित CareSync ईमेल और पासवर्ड से साइन इन करें, या नीचे 1-टैप डेमो प्रोफ़ाइल चुनें।',
-  'auth.verifyEmailTitle': 'खाता सत्यापित करने के लिए अपना ईमेल जांचें',
+  'auth.verifyEmailTitle': 'पंजीकरण सफल — अपना ईमेल सत्यापित करें',
   'auth.verifyEmailBody':
-    'हमने {{email}} पर एक सत्यापन लिंक भेजा है। साइन इन करने से पहले कृपया अपना ईमेल इनबॉक्स (या स्पैम फ़ोल्डर) खोलें और लिंक पर क्लिक करें।',
+    'पंजीकरण सफल रहा! साइन इन करने से पहले कृपया अपना ईमेल ({{email}}) जांचें और अपना खाता सत्यापित करें।',
   'auth.goToSignIn': 'साइन इन पृष्ठ पर जाएं',
   'auth.emailNotConfirmed':
     'कृपया पहले अपने इनबॉक्स में भेजे गए पुष्टिकरण लिंक से अपना ईमेल सत्यापित करें।',
@@ -383,9 +383,9 @@ const extraTe: ExtraDict = {
 
   'auth.supabaseBanner':
     'మీ ధృవీకరించబడిన CareSync ఇమెయిల్ మరియు పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి, లేదా దిగువ 1-ట్యాప్ డెమో ప్రొఫైల్‌ను ప్రయత్నించండి.',
-  'auth.verifyEmailTitle': 'మీ ఖాతాను ధృవీకరించడానికి ఇమెయిల్ తనిఖీ చేయండి',
+  'auth.verifyEmailTitle': 'నమోదు విజయవంతమైంది — మీ ఇమెయిల్ ధృవీకరించండి',
   'auth.verifyEmailBody':
-    'మేము {{email}}కు ధృవీకరణ లింక్‌ను పంపాము. సైన్ ఇన్ చేయడానికి ముందు దయచేసి మీ ఇన్‌బాక్స్ (లేదా స్పామ్) తెరిచి ఆ లింక్‌పై క్లిక్ చేయండి.',
+    'నమోదు విజయవంతమైంది! సైన్ ఇన్ చేయడానికి ముందు దయచేసి మీ ఇమెయిల్ ({{email}}) తనిఖీ చేసి మీ ఖాతాను ధృవీకరించండి.',
   'auth.goToSignIn': 'సైన్ ఇన్ పేజీకి వెళ్ళండి',
   'auth.emailNotConfirmed':
     'దయచేసి ముందుగా మీ ఇన్‌బాక్స్‌కు పంపిన లింక్ ద్వారా మీ ఇమెయిల్ చిరునామాను ధృవీకరించండి.',
@@ -486,9 +486,9 @@ const extraMl: ExtraDict = {
 
   'auth.supabaseBanner':
     'നിങ്ങളുടെ സ്ഥിരീകരിച്ച CareSync ഇമെയിലും പാസ്‌വേഡും ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക, അല്ലെങ്കിൽ താഴെയുള്ള 1-ടാപ്പ് ഡെമോ തിരഞ്ഞെടുക്കുക.',
-  'auth.verifyEmailTitle': 'അക്കൗണ്ട് സ്ഥിരീകരിക്കാൻ നിങ്ങളുടെ ഇമെയിൽ പരിശോധിക്കുക',
+  'auth.verifyEmailTitle': 'രജിസ്ട്രേഷൻ വിജയിച്ചു — ഇമെയിൽ സ്ഥിരീകരിക്കുക',
   'auth.verifyEmailBody':
-    'ഞങ്ങൾ {{email}}-ലേക്ക് ഒരു സ്ഥിരീകരണ ലിങ്ക് അയച്ചിട്ടുണ്ട്. സൈൻ ഇൻ ചെയ്യുന്നതിന് മുമ്പ് ഇൻബോക്സ് (അല്ലെങ്കിൽ സ്പാം) തുറന്ന് ലിങ്കിൽ ക്ലിക്ക് ചെയ്യുക.',
+    'രജിസ്ട്രേഷൻ വിജയിച്ചു! സൈൻ ഇൻ ചെയ്യുന്നതിന് മുമ്പ് ദയവായി നിങ്ങളുടെ ഇമെയിൽ ({{email}}) പരിശോധിച്ച് അക്കൗണ്ട് സ്ഥിരീകരിക്കുക.',
   'auth.goToSignIn': 'സൈൻ ഇൻ പേജിലേക്ക് പോകുക',
   'auth.emailNotConfirmed':
     'ദയവായി ആദ്യം നിങ്ങളുടെ ഇൻബോക്സിലേക്ക് അയച്ച ലിങ്ക് വഴി ഇമെയിൽ വിലാസം സ്ഥിരീകരിക്കുക.',
@@ -589,9 +589,9 @@ const extraKn: ExtraDict = {
 
   'auth.supabaseBanner':
     'ನಿಮ್ಮ ದೃಢೀಕರಿಸಿದ CareSync ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ, ಅಥವಾ ಕೆಳಗಿನ 1-ಟ್ಯಾಪ್ ಡೆಮೊ ಪ್ರೊಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.',
-  'auth.verifyEmailTitle': 'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ದೃಢೀಕರಿಸಲು ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ',
+  'auth.verifyEmailTitle': 'ನೋಂದಣಿ ಯಶಸ್ವಿ — ನಿಮ್ಮ ಇಮೇಲ್ ದೃಢೀಕರಿಸಿ',
   'auth.verifyEmailBody':
-    'ನಾವು {{email}} ಗೆ ದೃಢೀಕರಣ ಲಿಂಕ್ ಕಳುಹಿಸಿದ್ದೇವೆ. ಸೈನ್ ಇನ್ ಮಾಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇನ್‌బాక్స్ (ಅಥವಾ ಸ್ಪ್ಯಾಮ್) ತೆರೆದು ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ.',
+    'ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ! ಸೈನ್ ಇನ್ ಮಾಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಮೇಲ್ ({{email}}) ಪರಿಶೀಲಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ದೃಢೀಕರಿಸಿ.',
   'auth.goToSignIn': 'ಸೈನ್ ಇನ್ ಪುಟಕ್ಕೆ ಹೋಗಿ',
   'auth.emailNotConfirmed':
     'ದಯವಿಟ್ಟು ಮೊದಲು ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಕಳುಹಿಸಿದ ಲಿಂಕ್ ಮೂಲಕ ಇಮೇಲ್ ದೃಢೀಕರಿಸಿ.',

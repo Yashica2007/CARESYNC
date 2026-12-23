@@ -182,7 +182,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (skipAuthChangeRef.current) return;
       if (
         typeof window !== 'undefined' &&
-        window.location.pathname.startsWith('/auth/callback')
+        (window.location.pathname.startsWith('/auth/callback') ||
+          window.location.pathname.startsWith('/register'))
       ) {
         return;
       }

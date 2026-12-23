@@ -91,7 +91,7 @@ export const RegisterPage: React.FC = () => {
                 <h1 className="cs-heading font-black text-[#0F172A]">
                   {t('auth.verifyEmailTitle')}
                 </h1>
-                <p className="cs-lg text-slate-700 cs-hc-muted">
+                <p className="cs-lg font-semibold text-slate-800 cs-hc-muted">
                   {t('auth.verifyEmailBody', { email: verificationEmail })}
                 </p>
                 <div className="pt-2 flex flex-wrap justify-center gap-4">
