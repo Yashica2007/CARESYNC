@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Contrast, LogOut, MapPin, Moon, RotateCcw, Save, Volume2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AppFooter } from '@/components/common/AppFooter';
@@ -51,6 +51,13 @@ export const SettingsPage: React.FC = () => {
   const [ecPhone, setEcPhone] = useState(state.elderlyUser.emergencyContactPhone || '');
   const [savedMsg, setSavedMsg] = useState(false);
 
+  useEffect(() => {
+    if (currentUser) {
+      setName(currentUser.name);
+      setPhone(currentUser.phone);
+    }
+  }, [currentUser]);
+
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
     updateCurrentUserProfile({ name, phone });
@@ -98,9 +105,13 @@ export const SettingsPage: React.FC = () => {
     setTimeout(() => setSavedMsg(false), 2500);
   };
 
-  const handleLogout = () => {
-    logout();
-    navigate('/');
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/');
+    } catch (err) {
+      console.error('Logout failed:', err);
+    }
   };
 
   return (
@@ -332,7 +343,7 @@ export const SettingsPage: React.FC = () => {
                 <span>{t('settings.resetDemo')}</span>
               </Button>
 
-              <Button variant="destructive" onClick={handleLogout}>
+              <Button variant="destructive" onClick={() => void handleLogout()}>
                 <LogOut className="h-6 w-6" />
                 <span>{t('common.logout')}</span>
               </Button>

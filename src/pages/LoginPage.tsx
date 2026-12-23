@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { ArrowLeft, UserCheck, Users } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft, CheckCircle2, Loader2, UserCheck, Users } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AppFooter } from '@/components/common/AppFooter';
 import { AppHeader } from '@/components/common/AppHeader';
 import { AnimatedPage, FloatingBackdrop } from '@/components/common/MotionPrimitives';
@@ -9,37 +9,107 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useToast } from '@/contexts/ToastContext';
 import { UserRole } from '@/types/caresync';
 
 export const LoginPage: React.FC = () => {
-  const { loginWithCredentials, loginAsDemo } = useAuth();
+  const { currentUser, loginWithCredentials, loginAsDemo } = useAuth();
   const { t } = useLanguage();
+  const { showToast } = useToast();
+  const location = useLocation();
   const navigate = useNavigate();
 
   const [role, setRole] = useState<UserRole>('elderly');
-  const [email, setEmail] = useState('lakshmi@caresync.demo');
-  const [password, setPassword] = useState('demo1234');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [verifiedBanner, setVerifiedBanner] = useState(false);
 
-  const handleRolePick = (nextRole: UserRole) => {
-    setRole(nextRole);
-    setEmail(nextRole === 'elderly' ? 'lakshmi@caresync.demo' : 'arjun@caresync.demo');
+  // If Supabase redirected directly to /login with callback tokens or errors, handle cleanly
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    const hashRaw = location.hash.startsWith('#') ? location.hash.slice(1) : location.hash;
+    const hashParams = new URLSearchParams(hashRaw);
+
+    if (
+      searchParams.get('code') ||
+      searchParams.get('token_hash') ||
+      hashParams.get('access_token')
+    ) {
+      navigate(`/auth/callback${location.search}${location.hash}`, { replace: true });
+      return;
+    }
+
+    const errParam = searchParams.get('error') || hashParams.get('error');
+    const errCode = searchParams.get('error_code') || hashParams.get('error_code');
+    const errDesc =
+      searchParams.get('error_description') || hashParams.get('error_description');
+
+    if (errParam || errCode) {
+      const desc = errDesc ? decodeURIComponent(errDesc.replace(/\+/g, ' ')) : '';
+      if (errCode === 'otp_expired' || desc.toLowerCase().includes('expired')) {
+        setError(t('auth.verificationExpiredBody'));
+      } else {
+        setError(desc || t('auth.verificationFailedBody'));
+      }
+      return;
+    }
+
+    if (searchParams.get('verified') === '1') {
+      setVerifiedBanner(true);
+    }
+  }, [location.hash, location.search, navigate, t]);
+
+  // If a real verified Supabase user is already signed in, take them to their dashboard
+  useEffect(() => {
+    if (currentUser && !currentUser.isDemo) {
+      navigate(currentUser.role === 'elderly' ? '/elderly' : '/caregiver', { replace: true });
+    }
+  }, [currentUser, navigate]);
+
+  const mapAuthError = (err: unknown): string => {
+    const raw = err instanceof Error ? err.message : String(err);
+    if (raw === 'EMAIL_NOT_CONFIRMED' || raw.toLowerCase().includes('email not confirmed')) {
+      return t('auth.emailNotConfirmed');
+    }
+    if (raw.startsWith('ROLE_MISMATCH:')) {
+      const actual = raw.split(':')[1] as UserRole;
+      const roleLabel = actual === 'elderly' ? t('auth.roleElderly') : t('auth.roleCaregiver');
+      return t('auth.roleMismatch', { actualRole: roleLabel });
+    }
+    return raw;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.includes('@') || password.trim().length < 4) {
+    if (!email.includes('@') || password.trim().length < 6) {
       setError(t('auth.invalidError'));
       return;
     }
+
     setError('');
-    loginWithCredentials(email, role);
-    navigate(role === 'elderly' ? '/elderly' : '/caregiver');
+    setSubmitting(true);
+    try {
+      const profile = await loginWithCredentials(email, password, role);
+      showToast(t('auth.loginTitle'), 'success', profile.name || profile.email);
+      navigate(profile.role === 'elderly' ? '/elderly' : '/caregiver');
+    } catch (err) {
+      setError(mapAuthError(err));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleQuickDemo = (demoRole: UserRole) => {
-    loginAsDemo(demoRole);
-    navigate(demoRole === 'elderly' ? '/elderly' : '/caregiver');
+  const handleQuickDemo = async (demoRole: UserRole) => {
+    setError('');
+    setSubmitting(true);
+    try {
+      const profile = await loginAsDemo(demoRole);
+      navigate(profile.role === 'elderly' ? '/elderly' : '/caregiver');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -64,8 +134,18 @@ export const LoginPage: React.FC = () => {
             </CardHeader>
 
             <CardContent className="space-y-6">
+              {verifiedBanner && (
+                <div
+                  role="status"
+                  className="flex items-start gap-3 rounded-2xl border-2 border-[#16A34A] bg-emerald-50 p-4 cs-body font-bold text-[#15803D]"
+                >
+                  <CheckCircle2 className="h-6 w-6 shrink-0 mt-0.5" />
+                  <span>{t('auth.verifiedSignInBanner')}</span>
+                </div>
+              )}
+
               <div className="rounded-2xl border border-[#0F766E]/30 bg-[#CCFBF1]/55 p-4 cs-sm font-medium text-[#0F172A] cs-hc-surface">
-                {t('auth.demoBanner')}
+                {t('auth.supabaseBanner')}
               </div>
 
               <div className="space-y-3">
@@ -73,7 +153,8 @@ export const LoginPage: React.FC = () => {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <button
                     type="button"
-                    onClick={() => handleRolePick('elderly')}
+                    disabled={submitting}
+                    onClick={() => setRole('elderly')}
                     className={`flex min-h-[90px] flex-col items-start justify-center rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                       role === 'elderly'
                         ? 'border-[#0F766E] bg-gradient-to-br from-[#CCFBF1] to-[#E0F2FE] shadow-sm'
@@ -89,7 +170,8 @@ export const LoginPage: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => handleRolePick('caregiver')}
+                    disabled={submitting}
+                    onClick={() => setRole('caregiver')}
                     className={`flex min-h-[90px] flex-col items-start justify-center rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                       role === 'caregiver'
                         ? 'border-[#7C3AED] bg-gradient-to-br from-[#EDE9FE] to-[#E0F2FE] shadow-sm'
@@ -113,8 +195,11 @@ export const LoginPage: React.FC = () => {
                   <Input
                     id="login-email"
                     type="email"
+                    autoComplete="email"
+                    placeholder="name@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    disabled={submitting}
                     required
                   />
                 </div>
@@ -126,8 +211,11 @@ export const LoginPage: React.FC = () => {
                   <Input
                     id="login-password"
                     type="password"
+                    autoComplete="current-password"
+                    placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    disabled={submitting}
                     required
                   />
                 </div>
@@ -140,18 +228,28 @@ export const LoginPage: React.FC = () => {
 
                 <Button
                   type="submit"
+                  disabled={submitting}
                   className="w-full bg-gradient-to-r from-[#0F766E] to-[#7C3AED] text-white"
                   size="lg"
                 >
-                  {t('auth.submitLogin')}
+                  {submitting && <Loader2 className="h-6 w-6 animate-spin" />}
+                  <span>{submitting ? t('auth.signingIn') : t('auth.submitLogin')}</span>
                 </Button>
               </form>
 
               <div className="grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-2">
-                <Button variant="tealSoft" onClick={() => handleQuickDemo('elderly')}>
+                <Button
+                  variant="tealSoft"
+                  disabled={submitting}
+                  onClick={() => void handleQuickDemo('elderly')}
+                >
                   {t('landing.tryElderlyDemo')}
                 </Button>
-                <Button variant="secondary" onClick={() => handleQuickDemo('caregiver')}>
+                <Button
+                  variant="secondary"
+                  disabled={submitting}
+                  onClick={() => void handleQuickDemo('caregiver')}
+                >
                   {t('landing.tryCaregiverDemo')}
                 </Button>
               </div>

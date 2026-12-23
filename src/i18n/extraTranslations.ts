@@ -68,6 +68,39 @@ const extraEn = {
   'footer.rights': 'CareSync – Your Safety, Our Care.',
   'footer.disclaimer':
     'Prototype Demo: LocalStorage persistence only. Not a replacement for doctors or emergency dispatch (112 / 108 / 911).',
+
+  'auth.supabaseBanner':
+    'Sign in with your verified CareSync email and password, or use a 1-tap Demo profile below.',
+  'auth.verifyEmailTitle': 'Check Your Email to Verify Your Account',
+  'auth.verifyEmailBody':
+    'We sent a verification link to {{email}}. Please open your email inbox (or spam folder) and click the link to confirm your account before signing in.',
+  'auth.goToSignIn': 'Go to Sign In',
+  'auth.emailNotConfirmed':
+    'Please verify your email address first using the confirmation link sent to your inbox.',
+  'auth.roleMismatch':
+    'This account is registered as {{actualRole}}. Please select the matching role above.',
+  'auth.accountExists':
+    'An account with this email already exists. Please sign in instead.',
+  'auth.passwordMinLength':
+    'Please enter your full name, a valid email address, and a password of at least 6 characters.',
+  'auth.signingIn': 'Signing in...',
+  'auth.creatingAccount': 'Creating account...',
+  'auth.checkingSession': 'Restoring your CareSync session...',
+  'auth.demoBadge': 'Demo Mode',
+  'auth.verifyingEmail': 'Verifying your email address...',
+  'auth.verifiedSuccessTitle': 'Email Verified Successfully!',
+  'auth.verifiedSuccessBody':
+    'Your CareSync account is confirmed. Redirecting you to your dashboard...',
+  'auth.verifiedSignInBanner':
+    'Your email is verified! You can now sign in with your email and password.',
+  'auth.continueToDashboard': 'Continue to Dashboard',
+  'auth.verificationExpiredTitle': 'Verification Link Expired',
+  'auth.verificationExpiredBody':
+    'This confirmation link has expired or was already used. Please try signing in or register again.',
+  'auth.verificationFailedTitle': 'Email Verification Failed',
+  'auth.verificationFailedBody':
+    'We could not verify this email link. Please try signing in or create a new account.',
+  'auth.tryRegisterAgain': 'Register Again',
 };
 
 export type ExtraTranslationKey = keyof typeof extraEn;
@@ -141,6 +174,39 @@ const extraTa: ExtraDict = {
   'footer.rights': 'CareSync – உங்கள் பாதுகாப்பு, எங்கள் அக்கறை.',
   'footer.disclaimer':
     'மாதிரி செயலி: LocalStorage மட்டுமே. மருத்துவர் அல்லது அவசர சேவைக்கு (112 / 108) மாற்றல்ல.',
+
+  'auth.supabaseBanner':
+    'உங்கள் சரிபார்க்கப்பட்ட CareSync மின்னஞ்சல் மற்றும் கடவுச்சொல்லால் உள்நுழையவும், அல்லது கீழுள்ள மாதிரி கணக்கைத் தட்டவும்.',
+  'auth.verifyEmailTitle': 'மின்னஞ்சலைச் சரிபார்க்கவும்',
+  'auth.verifyEmailBody':
+    '{{email}} முகவரிக்கு சரிபார்ப்பு இணைப்பு அனுப்பப்பட்டுள்ளது. உள்நுழைவதற்கு முன் உங்கள் மின்னஞ்சல் இன்பாக்ஸ் அல்லது ஸ்பேம் கோப்புறையில் உள்ள இணைப்பைத் தட்டவும்.',
+  'auth.goToSignIn': 'உள்நுழைவு பக்கத்திற்குச் செல்',
+  'auth.emailNotConfirmed':
+    'முதலில் உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்ட சரிபார்ப்பு இணைப்பைப் பயன்படுத்தி கணக்கை உறுதிப்படுத்தவும்.',
+  'auth.roleMismatch':
+    'இந்தக் கணக்கு {{actualRole}} பங்கில் பதிவு செய்யப்பட்டுள்ளது. மேலே சரியான பங்கைத் தேர்ந்தெடுக்கவும்.',
+  'auth.accountExists':
+    'இந்த மின்னஞ்சலில் ஏற்கனவே கணக்கு உள்ளது. தயவுசெய்து உள்நுழையவும்.',
+  'auth.passwordMinLength':
+    'முழுப் பெயர், சரியான மின்னஞ்சல் மற்றும் குறைந்தது 6 எழுத்துகள் கொண்ட கடவுச்சொல்லை உள்ளிடவும்.',
+  'auth.signingIn': 'உள்நுழைகிறது...',
+  'auth.creatingAccount': 'கணக்கு உருவாக்கப்படுகிறது...',
+  'auth.checkingSession': 'உங்கள் CareSync அமர்வு மீட்டெடுக்கப்படுகிறது...',
+  'auth.demoBadge': 'மாதிரி நிலை',
+  'auth.verifyingEmail': 'உங்கள் மின்னஞ்சல் முகவரி சரிபார்க்கப்படுகிறது...',
+  'auth.verifiedSuccessTitle': 'மின்னஞ்சல் வெற்றிகரமாகச் சரிபார்க்கப்பட்டது!',
+  'auth.verifiedSuccessBody':
+    'உங்கள் CareSync கணக்கு உறுதிப்படுத்தப்பட்டது. உங்கள் முகப்புக்கு அழைத்துச் செல்கிறோம்...',
+  'auth.verifiedSignInBanner':
+    'உங்கள் மின்னஞ்சல் சரிபார்க்கப்பட்டது! இப்போது உங்கள் மின்னஞ்சல் மற்றும் கடவுச்சொல்லுடன் உள்நுழையலாம்.',
+  'auth.continueToDashboard': 'முகப்புக்குச் செல்',
+  'auth.verificationExpiredTitle': 'சரிபார்ப்பு இணைப்பு காலாவதியாகிவிட்டது',
+  'auth.verificationExpiredBody':
+    'இந்த உறுதிப்படுத்தல் இணைப்பு காலாவதியாகிவிட்டது அல்லது ஏற்கனவே பயன்படுத்தப்பட்டது. உள்நுழைய முயற்சிக்கவும் அல்லது மீண்டும் பதிவு செய்யவும்.',
+  'auth.verificationFailedTitle': 'மின்னஞ்சல் சரிபார்ப்பு தோல்வியடைந்தது',
+  'auth.verificationFailedBody':
+    'இந்த இணைப்பைச் சரிபார்க்க முடியவில்லை. உள்நுழையவும் அல்லது புதிய கணக்கை உருவாக்கவும்.',
+  'auth.tryRegisterAgain': 'மீண்டும் பதிவு செய்',
 };
 
 const extraHi: ExtraDict = {
@@ -211,6 +277,39 @@ const extraHi: ExtraDict = {
   'footer.rights': 'CareSync – आपकी सुरक्षा, हमारी देखभाल।',
   'footer.disclaimer':
     'प्रोटोटाइप डेमो: केवल LocalStorage। डॉक्टर या आपातकालीन सेवा (112 / 108) का विकल्प नहीं।',
+
+  'auth.supabaseBanner':
+    'अपने सत्यापित CareSync ईमेल और पासवर्ड से साइन इन करें, या नीचे 1-टैप डेमो प्रोफ़ाइल चुनें।',
+  'auth.verifyEmailTitle': 'खाता सत्यापित करने के लिए अपना ईमेल जांचें',
+  'auth.verifyEmailBody':
+    'हमने {{email}} पर एक सत्यापन लिंक भेजा है। साइन इन करने से पहले कृपया अपना ईमेल इनबॉक्स (या स्पैम फ़ोल्डर) खोलें और लिंक पर क्लिक करें।',
+  'auth.goToSignIn': 'साइन इन पृष्ठ पर जाएं',
+  'auth.emailNotConfirmed':
+    'कृपया पहले अपने इनबॉक्स में भेजे गए पुष्टिकरण लिंक से अपना ईमेल सत्यापित करें।',
+  'auth.roleMismatch':
+    'यह खाता {{actualRole}} के रूप में पंजीकृत है। कृपया ऊपर सही भूमिका चुनें।',
+  'auth.accountExists':
+    'इस ईमेल से पहले से एक खाता मौजूद है। कृपया साइन इन करें।',
+  'auth.passwordMinLength':
+    'कृपया पूरा नाम, मान्य ईमेल और कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।',
+  'auth.signingIn': 'साइन इन हो रहा है...',
+  'auth.creatingAccount': 'खाता बनाया जा रहा है...',
+  'auth.checkingSession': 'आपका CareSync सत्र बहाल किया जा रहा है...',
+  'auth.demoBadge': 'डेमो मोड',
+  'auth.verifyingEmail': 'आपका ईमेल पता सत्यापित किया जा रहा है...',
+  'auth.verifiedSuccessTitle': 'ईमेल सफलतापूर्वक सत्यापित हो गया!',
+  'auth.verifiedSuccessBody':
+    'आपका CareSync खाता पक्का हो गया है। आपको आपके डैशबोर्ड पर भेजा जा रहा है...',
+  'auth.verifiedSignInBanner':
+    'आपका ईमेल सत्यापित हो गया है! अब आप अपने ईमेल और पासवर्ड से साइन इन कर सकते हैं।',
+  'auth.continueToDashboard': 'डैशबोर्ड पर जाएं',
+  'auth.verificationExpiredTitle': 'सत्यापन लिंक समाप्त हो गया',
+  'auth.verificationExpiredBody':
+    'यह पुष्टिकरण लिंक समाप्त हो गया है या पहले ही उपयोग किया जा चुका है। साइन इन करें या फिर से पंजीकरण करें।',
+  'auth.verificationFailedTitle': 'ईमेल सत्यापन विफल रहा',
+  'auth.verificationFailedBody':
+    'हम इस ईमेल लिंक को सत्यापित नहीं कर सके। कृपया साइन इन करें या नया खाता बनाएं।',
+  'auth.tryRegisterAgain': 'फिर से पंजीकरण करें',
 };
 
 const extraTe: ExtraDict = {
@@ -281,6 +380,39 @@ const extraTe: ExtraDict = {
   'footer.rights': 'CareSync – మీ భద్రత, మా సంరక్షణ.',
   'footer.disclaimer':
     'ప్రోటోటైప్ డెమో: LocalStorage మాత్రమే. వైద్యులు లేదా అత్యవసర సేవలకు (112 / 108) ప్రత్యామ్నాయం కాదు.',
+
+  'auth.supabaseBanner':
+    'మీ ధృవీకరించబడిన CareSync ఇమెయిల్ మరియు పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి, లేదా దిగువ 1-ట్యాప్ డెమో ప్రొఫైల్‌ను ప్రయత్నించండి.',
+  'auth.verifyEmailTitle': 'మీ ఖాతాను ధృవీకరించడానికి ఇమెయిల్ తనిఖీ చేయండి',
+  'auth.verifyEmailBody':
+    'మేము {{email}}కు ధృవీకరణ లింక్‌ను పంపాము. సైన్ ఇన్ చేయడానికి ముందు దయచేసి మీ ఇన్‌బాక్స్ (లేదా స్పామ్) తెరిచి ఆ లింక్‌పై క్లిక్ చేయండి.',
+  'auth.goToSignIn': 'సైన్ ఇన్ పేజీకి వెళ్ళండి',
+  'auth.emailNotConfirmed':
+    'దయచేసి ముందుగా మీ ఇన్‌బాక్స్‌కు పంపిన లింక్ ద్వారా మీ ఇమెయిల్ చిరునామాను ధృవీకరించండి.',
+  'auth.roleMismatch':
+    'ఈ ఖాతా {{actualRole}}గా నమోదు చేయబడింది. దయచేసి పైన సరైన పాత్రను ఎంచుకోండి.',
+  'auth.accountExists':
+    'ఈ ఇమెయిల్‌తో ఇప్పటికే ఖాతా ఉంది. దయచేసి సైన్ ఇన్ చేయండి.',
+  'auth.passwordMinLength':
+    'దయచేసి పూర్తి పేరు, సరైన ఇమెయిల్ మరియు కనీసం 6 అక్షరాల పాస్‌వర్డ్ నమోదు చేయండి.',
+  'auth.signingIn': 'సైన్ ఇన్ అవుతోంది...',
+  'auth.creatingAccount': 'ఖాతా సృష్టించబడుతోంది...',
+  'auth.checkingSession': 'మీ CareSync సెషన్ పునరుద్ధరించబడుతోంది...',
+  'auth.demoBadge': 'డెమో మోడ్',
+  'auth.verifyingEmail': 'మీ ఇమెయిల్ చిరునామా ధృవీకరించబడుతోంది...',
+  'auth.verifiedSuccessTitle': 'ఇమెయిల్ విజయవంతంగా ధృవీకరించబడింది!',
+  'auth.verifiedSuccessBody':
+    'మీ CareSync ఖాతా నిర్ధారించబడింది. మిమ్మల్ని మీ డ్యాష్‌బోర్డ్‌కు తీసుకువెళుతున్నాము...',
+  'auth.verifiedSignInBanner':
+    'మీ ఇమెయిల్ ధృవీకరించబడింది! ఇప్పుడు మీరు మీ ఇమెయిల్ మరియు పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయవచ్చు.',
+  'auth.continueToDashboard': 'డ్యాష్‌బోర్డ్‌కు వెళ్ళండి',
+  'auth.verificationExpiredTitle': 'ధృవీకరణ లింక్ గడువు ముగిసింది',
+  'auth.verificationExpiredBody':
+    'ఈ నిర్ధారణ లింక్ గడువు ముగిసింది లేదా ఇప్పటికే ఉపయోగించబడింది. సైన్ ఇన్ చేయండి లేదా మళ్ళీ నమోదు చేయండి.',
+  'auth.verificationFailedTitle': 'ఇమెయిల్ ధృవీకరణ విఫలమైంది',
+  'auth.verificationFailedBody':
+    'మేము ఈ ఇమెయిల్ లింక్‌ను ధృవీకరించలేకపోయాము. దయచేసి సైన్ ఇన్ చేయండి లేదా కొత్త ఖాతా తెరవండి.',
+  'auth.tryRegisterAgain': 'మళ్ళీ నమోదు చేయండి',
 };
 
 const extraMl: ExtraDict = {
@@ -351,6 +483,39 @@ const extraMl: ExtraDict = {
   'footer.rights': 'CareSync – നിങ്ങളുടെ സുരക്ഷ, ഞങ്ങളുടെ കരുതൽ.',
   'footer.disclaimer':
     'പ്രോട്ടോടൈപ്പ് ഡെമോ: LocalStorage മാത്രം. ഡോക്ടർക്കോ അടിയന്തര സേവനങ്ങൾക്കോ (112 / 108) പകരമല്ല.',
+
+  'auth.supabaseBanner':
+    'നിങ്ങളുടെ സ്ഥിരീകരിച്ച CareSync ഇമെയിലും പാസ്‌വേഡും ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക, അല്ലെങ്കിൽ താഴെയുള്ള 1-ടാപ്പ് ഡെമോ തിരഞ്ഞെടുക്കുക.',
+  'auth.verifyEmailTitle': 'അക്കൗണ്ട് സ്ഥിരീകരിക്കാൻ നിങ്ങളുടെ ഇമെയിൽ പരിശോധിക്കുക',
+  'auth.verifyEmailBody':
+    'ഞങ്ങൾ {{email}}-ലേക്ക് ഒരു സ്ഥിരീകരണ ലിങ്ക് അയച്ചിട്ടുണ്ട്. സൈൻ ഇൻ ചെയ്യുന്നതിന് മുമ്പ് ഇൻബോക്സ് (അല്ലെങ്കിൽ സ്പാം) തുറന്ന് ലിങ്കിൽ ക്ലിക്ക് ചെയ്യുക.',
+  'auth.goToSignIn': 'സൈൻ ഇൻ പേജിലേക്ക് പോകുക',
+  'auth.emailNotConfirmed':
+    'ദയവായി ആദ്യം നിങ്ങളുടെ ഇൻബോക്സിലേക്ക് അയച്ച ലിങ്ക് വഴി ഇമെയിൽ വിലാസം സ്ഥിരീകരിക്കുക.',
+  'auth.roleMismatch':
+    'ഈ അക്കൗണ്ട് {{actualRole}} ആയി രജിസ്റ്റർ ചെയ്തിരിക്കുന്നു. മുകളിൽ ശരിയായ റോൾ തിരഞ്ഞെടുക്കുക.',
+  'auth.accountExists':
+    'ഈ ഇമെയിലിൽ ഇതിനകം ഒരു അക്കൗണ്ട് ഉണ്ട്. ദയവായി സൈൻ ഇൻ ചെയ്യുക.',
+  'auth.passwordMinLength':
+    'പൂർണ്ണ പേര്, സാധുവായ ഇമെയിൽ, കുറഞ്ഞത് 6 അക്ഷരമുള്ള പാസ്‌വേഡ് എന്നിവ നൽകുക.',
+  'auth.signingIn': 'സൈൻ ഇൻ ചെയ്യുന്നു...',
+  'auth.creatingAccount': 'അക്കൗണ്ട് നിർമ്മിക്കുന്നു...',
+  'auth.checkingSession': 'നിങ്ങളുടെ CareSync സെഷൻ പുനഃസ്ഥാപിക്കുന്നു...',
+  'auth.demoBadge': 'ഡെമോ മോഡ്',
+  'auth.verifyingEmail': 'നിങ്ങളുടെ ഇമെയിൽ വിലാസം സ്ഥിരീകരിക്കുന്നു...',
+  'auth.verifiedSuccessTitle': 'ഇമെയിൽ വിജയകരമായി സ്ഥിരീകരിച്ചു!',
+  'auth.verifiedSuccessBody':
+    'നിങ്ങളുടെ CareSync അക്കൗണ്ട് സ്ഥിരീകരിച്ചു. ഡാഷ്ബോർഡിലേക്ക് പോകുന്നു...',
+  'auth.verifiedSignInBanner':
+    'നിങ്ങളുടെ ഇമെയിൽ സ്ഥിരീകരിച്ചു! ഇപ്പോൾ ഇമെയിലും പാസ്‌വേഡും ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യാം.',
+  'auth.continueToDashboard': 'ഡാഷ്ബോർഡിലേക്ക് പോകുക',
+  'auth.verificationExpiredTitle': 'സ്ഥിരീകരണ ലിങ്ക് കാലഹരണപ്പെട്ടു',
+  'auth.verificationExpiredBody':
+    'ഈ സ്ഥിരീകരണ ലിങ്ക് കാലഹരണപ്പെട്ടു അല്ലെങ്കിൽ ഇതിനകം ഉപയോഗിച്ചു. സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ വീണ്ടും രജിസ്റ്റർ ചെയ്യുക.',
+  'auth.verificationFailedTitle': 'ഇമെയിൽ സ്ഥിരീകരണം പരാജയപ്പെട്ടു',
+  'auth.verificationFailedBody':
+    'ഈ ഇമെയിൽ ലിങ്ക് സ്ഥിരീകരിക്കാനായില്ല. ദയവായി സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ പുതിയ അക്കൗണ്ട് തുടങ്ങുക.',
+  'auth.tryRegisterAgain': 'വീണ്ടും രജിസ്റ്റർ ചെയ്യുക',
 };
 
 const extraKn: ExtraDict = {
@@ -421,6 +586,39 @@ const extraKn: ExtraDict = {
   'footer.rights': 'CareSync – ನಿಮ್ಮ ಸುರಕ್ಷತೆ, ನಮ್ಮ ಕಾಳಜಿ.',
   'footer.disclaimer':
     'ಪ್ರೋಟೋಟೈಪ್ ಡೆಮೊ: LocalStorage ಮಾತ್ರ. ವೈದ್ಯರು ಅಥವಾ ತುರ್ತು ಸೇವೆಗಳಿಗೆ (112 / 108) ಪರ್ಯಾಯವಲ್ಲ.',
+
+  'auth.supabaseBanner':
+    'ನಿಮ್ಮ ದೃಢೀಕರಿಸಿದ CareSync ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ, ಅಥವಾ ಕೆಳಗಿನ 1-ಟ್ಯಾಪ್ ಡೆಮೊ ಪ್ರೊಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.',
+  'auth.verifyEmailTitle': 'ನಿಮ್ಮ ಖಾತೆಯನ್ನು ದೃಢೀಕರಿಸಲು ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ',
+  'auth.verifyEmailBody':
+    'ನಾವು {{email}} ಗೆ ದೃಢೀಕರಣ ಲಿಂಕ್ ಕಳುಹಿಸಿದ್ದೇವೆ. ಸೈನ್ ಇನ್ ಮಾಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇನ್‌బాక్స్ (ಅಥವಾ ಸ್ಪ್ಯಾಮ್) ತೆರೆದು ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ.',
+  'auth.goToSignIn': 'ಸೈನ್ ಇನ್ ಪುಟಕ್ಕೆ ಹೋಗಿ',
+  'auth.emailNotConfirmed':
+    'ದಯವಿಟ್ಟು ಮೊದಲು ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಕಳುಹಿಸಿದ ಲಿಂಕ್ ಮೂಲಕ ಇಮೇಲ್ ದೃಢೀಕರಿಸಿ.',
+  'auth.roleMismatch':
+    'ಈ ಖಾತೆಯನ್ನು {{actualRole}} ಆಗಿ ನೋಂದಾಯಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಮೇಲೆ ಸರಿಯಾದ ಪಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
+  'auth.accountExists':
+    'ಈ ಇಮೇಲ್‌ನೊಂದಿಗೆ ಈಗಾಗಲೇ ಖಾತೆ ಇದೆ. ದಯವಿಟ್ಟು ಸೈನ್ ಇನ್ ಮಾಡಿ.',
+  'auth.passwordMinLength':
+    'ದಯವಿಟ್ಟು ಪೂರ್ಣ ಹೆಸರು, ಮಾನ್ಯ ಇಮೇಲ್ ಮತ್ತು ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.',
+  'auth.signingIn': 'ಸೈನ್ ಇನ್ ಆಗುತ್ತಿದೆ...',
+  'auth.creatingAccount': 'ಖಾತೆ ರಚಿಸಲಾಗುತ್ತಿದೆ...',
+  'auth.checkingSession': 'ನಿಮ್ಮ CareSync ಸೆಷನ್ ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ...',
+  'auth.demoBadge': 'ಡೆಮೊ ಮೋಡ್',
+  'auth.verifyingEmail': 'ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ದೃಢೀಕರಿಸಲಾಗುತ್ತಿದೆ...',
+  'auth.verifiedSuccessTitle': 'ಇಮೇಲ್ ಯಶಸ್ವಿಯಾಗಿ ದೃಢೀಕರಿಸಲಾಗಿದೆ!',
+  'auth.verifiedSuccessBody':
+    'ನಿಮ್ಮ CareSync ಖಾತೆಯನ್ನು ದೃಢೀಕರಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಕರೆದೊಯ್ಯಲಾಗುತ್ತಿದೆ...',
+  'auth.verifiedSignInBanner':
+    'ನಿಮ್ಮ ಇಮೇಲ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ! ಈಗ ನೀವು ನಿಮ್ಮ ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು.',
+  'auth.continueToDashboard': 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ',
+  'auth.verificationExpiredTitle': 'ದೃಢೀಕರಣ ಲಿಂಕ್ ಅವಧಿ ಮುಗಿದಿದೆ',
+  'auth.verificationExpiredBody':
+    'ಈ ದೃಢೀಕರಣ ಲಿಂಕ್ ಅವಧಿ ಮುಗಿದಿದೆ ಅಥವಾ ಈಗಾಗಲೇ ಬಳಸಲಾಗಿದೆ. ಸೈನ್ ಇನ್ ಮಾಡಿ ಅಥವಾ ಮತ್ತೆ ನೋಂದಾಯಿಸಿ.',
+  'auth.verificationFailedTitle': 'ಇಮೇಲ್ ದೃಢೀಕರಣ ವಿಫಲವಾಗಿದೆ',
+  'auth.verificationFailedBody':
+    'ಈ ಇಮೇಲ್ ಲಿಂಕ್ ಅನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಸೈನ್ ಇನ್ ಮಾಡಿ ಅಥವಾ ಹೊಸ ಖಾತೆ ರಚಿಸಿ.',
+  'auth.tryRegisterAgain': 'ಮತ್ತೆ ನೋಂದಾಯಿಸಿ',
 };
 
 export const EXTRA_TRANSLATIONS: Record<LanguageCode, ExtraDict> = {

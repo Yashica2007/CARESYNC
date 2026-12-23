@@ -16,6 +16,7 @@ export interface UserProfile {
   emergencyContactPhone?: string;
   familyCode: string;
   connectedElderlyIds?: string[];
+  isDemo?: boolean;
 }
 
 export type MedicineStatus = 'taken' | 'due_soon' | 'upcoming' | 'missed';

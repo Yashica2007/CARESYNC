@@ -31,8 +31,8 @@ export const LandingPage: React.FC = () => {
   const { language, t } = useLanguage();
   const navigate = useNavigate();
 
-  const handleDemo = (role: 'elderly' | 'caregiver') => {
-    loginAsDemo(role);
+  const handleDemo = async (role: 'elderly' | 'caregiver') => {
+    await loginAsDemo(role);
     navigate(role === 'elderly' ? '/elderly' : '/caregiver');
   };
 

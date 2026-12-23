@@ -53,16 +53,20 @@ export const AppHeader: React.FC = () => {
   const langNative =
     LANGUAGE_OPTIONS.find((opt) => opt.code === language)?.nativeName ?? language;
 
-  const handleSwitchRole = () => {
+  const handleSwitchRole = async () => {
     if (!currentUser) return;
     const nextRole = currentUser.role === 'elderly' ? 'caregiver' : 'elderly';
-    loginAsDemo(nextRole);
+    await loginAsDemo(nextRole);
     navigate(nextRole === 'elderly' ? '/elderly' : '/caregiver');
   };
 
-  const handleLogout = () => {
-    logout();
-    navigate('/');
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/');
+    } catch (err) {
+      console.error('Logout failed:', err);
+    }
   };
 
   const handleSosShortcut = () => {
@@ -153,6 +157,11 @@ export const AppHeader: React.FC = () => {
               <span className="rounded-full bg-gradient-to-r from-[#CCFBF1] to-[#EDE9FE] px-3.5 py-0.5 cs-sm font-bold text-[#0F766E] border border-[#0F766E]/20">
                 {currentUser.role === 'elderly' ? t('auth.roleElderly') : t('auth.roleCaregiver')}
               </span>
+              {currentUser.isDemo && (
+                <span className="rounded-full bg-amber-100 px-3 py-0.5 cs-sm font-bold text-amber-900 border border-amber-300">
+                  {t('auth.demoBadge')}
+                </span>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -190,7 +199,7 @@ export const AppHeader: React.FC = () => {
 
               <button
                 type="button"
-                onClick={handleSwitchRole}
+                onClick={() => void handleSwitchRole()}
                 className="inline-flex min-h-[50px] items-center gap-2 rounded-2xl border-2 border-purple-300 bg-[#EDE9FE] px-4 py-2 cs-sm font-bold text-[#5B21B6] hover:bg-[#DDD6FE] cursor-pointer cs-hc-surface"
               >
                 <span>{t('common.switchRole')}</span>
@@ -198,7 +207,7 @@ export const AppHeader: React.FC = () => {
 
               <button
                 type="button"
-                onClick={handleLogout}
+                onClick={() => void handleLogout()}
                 aria-label={t('common.logout')}
                 className="inline-flex min-h-[50px] items-center gap-2 rounded-2xl border-2 border-slate-300 bg-white px-4 py-2 cs-sm font-bold text-slate-700 hover:bg-slate-100 cursor-pointer cs-hc-surface"
               >
