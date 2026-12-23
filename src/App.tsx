@@ -22,6 +22,7 @@ import { MedicinesPage } from '@/pages/MedicinesPage';
 import { NotificationsPage } from '@/pages/NotificationsPage';
 import { RegisterPage } from '@/pages/RegisterPage';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { getInitialCallbackUrl } from '@/lib/supabase';
 import { UserRole } from '@/types/caresync';
 
 class AppErrorBoundary extends React.Component<
@@ -94,8 +95,11 @@ const RoleGuard: React.FC<{ allowedRole?: UserRole; children: React.ReactNode }>
 
 const RootEntry: React.FC = () => {
   const location = useLocation();
-  const searchParams = new URLSearchParams(location.search);
-  const hashRaw = location.hash.startsWith('#') ? location.hash.slice(1) : location.hash;
+  const initial = getInitialCallbackUrl();
+  const effectiveSearch = location.search || initial.search;
+  const effectiveHash = location.hash || initial.hash;
+  const searchParams = new URLSearchParams(effectiveSearch);
+  const hashRaw = effectiveHash.startsWith('#') ? effectiveHash.slice(1) : effectiveHash;
   const hashParams = new URLSearchParams(hashRaw);
 
   const hasAuthCallbackParams = Boolean(
@@ -107,7 +111,7 @@ const RootEntry: React.FC = () => {
   );
 
   if (hasAuthCallbackParams) {
-    return <Navigate to={`/auth/callback${location.search}${location.hash}`} replace />;
+    return <Navigate to={`/auth/callback${effectiveSearch}${effectiveHash}`} replace />;
   }
 
   return <LandingPage />;

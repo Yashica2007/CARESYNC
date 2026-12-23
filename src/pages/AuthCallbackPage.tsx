@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/contexts/ToastContext';
+import { clearInitialCallbackUrl, getInitialCallbackUrl } from '@/lib/supabase';
 
 type CallbackState = 'verifying' | 'success' | 'expired' | 'failed';
 
@@ -28,8 +29,11 @@ export const AuthCallbackPage: React.FC = () => {
     let redirectTimer: number | undefined;
 
     const processVerification = async () => {
-      const searchParams = new URLSearchParams(location.search);
-      const hashRaw = location.hash.startsWith('#') ? location.hash.slice(1) : location.hash;
+      const initial = getInitialCallbackUrl();
+      const effectiveSearch = location.search || initial.search;
+      const effectiveHash = location.hash || initial.hash;
+      const searchParams = new URLSearchParams(effectiveSearch);
+      const hashRaw = effectiveHash.startsWith('#') ? effectiveHash.slice(1) : effectiveHash;
       const hashParams = new URLSearchParams(hashRaw);
 
       const errorParam = searchParams.get('error') || hashParams.get('error');
@@ -38,6 +42,7 @@ export const AuthCallbackPage: React.FC = () => {
         searchParams.get('error_description') || hashParams.get('error_description');
 
       if (errorParam || errorCode) {
+        clearInitialCallbackUrl();
         const readableDesc = errorDesc ? decodeURIComponent(errorDesc.replace(/\+/g, ' ')) : '';
         if (!active) return;
         setErrorDetail(readableDesc);
@@ -65,6 +70,7 @@ export const AuthCallbackPage: React.FC = () => {
           hasAccessToken,
         });
 
+        clearInitialCallbackUrl();
         if (!active) return;
 
         if (result.status === 'missing_token') {
@@ -81,6 +87,7 @@ export const AuthCallbackPage: React.FC = () => {
           }
         }, 1600);
       } catch (err) {
+        clearInitialCallbackUrl();
         if (!active) return;
         const msg = err instanceof Error ? err.message : String(err);
         setErrorDetail(msg);
